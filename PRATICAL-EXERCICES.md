@@ -132,6 +132,36 @@ corrected_edi.main()
 
 ## **_[Modeling with occam2D](#modeling-with-occam2d)_**
 
+* **_Build Occam2D inputfiles_**
+
+pyCSAMT  straightforwardly  calls **[MTpy](https://github.com/MTgeophysics/mtpy)** toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If **[MTpy](https://github.com/MTgeophysics/mtpy)** is not installed yet,  call the `buildingInputfiles` from `occam2d_write` module automatically install _MTpy_ with its dependencies. To avoid conflict, it's better to set a new virtual environment when using a modeling package. It's possible to build  occam2d input files(_'Occam2DMesh'_, _'Occam2DModel_', _' Startup'_,_'OccamDataFile.dat'_) by using a console script entering the parameters.
+
+> [console script]
+
+
+For demonstration, we specified all parameter values to have control of what we expect to get. However, for the CSAMT survey, some parameters are defaults and optional. 
+ 
+> from  pycsamt.modeling.occam2d import occam2d_write
+> occam2d_write.buildingInputfiles(edi_fn =data/edi,
+>                            geoelectric_strike= 34.,
+>                            interpolate_freq= True , 
+>                            intp_freq_logspace =(-1,4,17), 
+>                             iteration_to_run= 100., 
+>                             resistivity_start = 1., 
+>                             res_tm_err= 10., 
+>                             phase_tm_err= 20. , 
+>                             occam_mode= '6', 
+>                             n_layers = 31 , 
+>                             cell_width = 5 , 
+>                             x_pad_multiplier = 1.7, 
+>                             trigger =1.12, 
+>                             z_bottom =5000. , 
+>                             z1_layer =5. 
+>                             z_target = 1100., 
+>                         )
+[following output image]
+
+
 * **_Plot occam2D model_**
 
 The following a few steps of Python shell allow to visualize a 2D resistivity model at doi = 1km depth. 
@@ -255,7 +285,7 @@ Update is possible through the following script:
 >  }
 > >>> GeoDataBase()._update_geo_structure(**update_geo_dict)
 
-## _**Conclusions **_
+## _**Conclusions**_
 
 We just give an overview of how pyCSAMT work. However many other functionalities can be find by scrolling the whole package such as _straighten out coordinates , write edilog, write avg2j (A.G Jones) files, plot RMS, plot topography azimuth , plot resistivity and phases , plot forward response and residual, etc.._   . 
 Have a fun !
