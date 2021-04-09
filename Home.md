@@ -6,7 +6,7 @@ Welcome to the pyCSAMT wiki!
 
  Controlled Source Audio-frequency Magnetotellurics or CSAMT is an enhanced frequency domain EM program using synchronous stacking and averaging, and Fourier integral methods to improve the signal to noise ratio. Later, CSAMT is well appreciated in the geophysical community and consequently was used as a suitable exploration method well-established in deep geological structure detection. Today the method is broadly applied in diverse exploration problems such as mineral, hydrocarbon,  groundwater resources, as well as mapping the fault zones, etc. 
 
-## [why pyCSAMT)](#why-pyCSAMT?)
+## [why pyCSAMT?](#why-pyCSAMT?)
 
 pyCSAMT is an open-source far-field controlled-source audio-frequency magnetotellurics for standard data processing, modeling, and geophysical interpretation enhancement. It contains basics steps and improves CSAMT standard data processing as well as the modeling using [OCCAM2D](https://marineemlab.ucsd.edu/Projects/Occam/index.html).
 The software deals with more than 150  geological structures and electrical properties of rocks to generate a pseudo-stratigraphy 2D map to enhance geophysical interpretation especially in the more geological complex area ( with various tectonic accidents). 
