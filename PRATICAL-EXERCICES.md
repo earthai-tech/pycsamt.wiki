@@ -1,4 +1,4 @@
-# HOW THE TOOLBOX WORK?
+# HOW pyCSAMT WORKS?
 
 This section shows some main scripts of pyCSAMT to generate different out-files and plots visualization. Example data sets and command-line scripts are a part of the pyCSAMT package in [Git repository](https://github.com/WEgeophysics/pyCSAMT) and can be found in the [data directory](https://github.com/WEgeophysics/pyCSAMT/tree/master/data). For the remainder of this exercise, we refer to the [data directory](https://github.com/WEgeophysics/pyCSAMT/tree/master/data), our current working directory is pyCSAMT, and we thus refer to the locations. At the time, this wiki page is written, pyCSAMT has not deployed to [PyPi](https://pypi.org/) server yet, but the process is in progress waiting for scientific paper publication, However, some internal console scripts are still running, but the full functionalities are found by scrolling the whole modules or using ***_.py*** files in [scripts](https://github.com/WEgeophysics/pyCSAMT/tree/master/scripts) directory.  For this exercise, both (console scripts or power full shell command) will be used to get expected results.
 
@@ -6,7 +6,7 @@ This section shows some main scripts of pyCSAMT to generate different out-files 
 
 We assume CSAMT raw data were collected from Zonge International Engineering with GDP II multifunctional and raw data are in ***.avg** format (K1.AVG plainly file) without any private proper software for data processing. The location name is *somewhere* and our save path is: ```>>> savepath = data/some-where-outputs ```. The following example will be focused on the representative line 01 of *some-where survey*. To see the reference output after code implementation, click on [***--> ref-out***](#wiki-image)
 
-## [**How to convert zonge ****.avg*** format   to SEG ****.edi*** format?**](#convert-avg-toedi)
+## _[**How to convert zonge ****.avg*** format   to SEG ****.edi*** format?**](#convert-avg-toedi)_
 
 * **_Quick analysis E-H-magnitudes with errors propagation_**
 
@@ -81,122 +81,183 @@ Another important part of CSAMT data analysis is pseudo-section of resistivities
  
   [***--> ref-out***](#wiki-example-ouput)
 
-## **_[Plot static correction and write corrected _*.edi_ file by applying filters](#plot-static-correction)_**
+## **_[Plot static correction and Correct  _*.edi_ file by applying filters](#plot-static-correction)_**
  
-Filters are enumerated above. The reference frequency  entioned in the whole script is the frequency at clean data. It is one main parameter, however, if not given, it will be computed automatically and interpolated if not  in the frequency range. 
+Filters are enumerated above. The reference frequency mentioned in the whole script is the frequency at clean data. It is one main parameter, however, if not given, it will be computed automatically and interpolated if not in the frequency range. 
 
 * **_Plot static correction_**
 
-It is easy to plot static correction using the _**reference frequency**_ and adding the number of points for `tma` filter, number of dipoles for `flma` filter and number of skin depth for ‘ama’ filter.  For better accuracy, it’s better to provide dipole length, if not, it will compute automatically. To plot the three filters at the same time, we use the joker ‘*’. 
->>> FILTER =’* 
->>> FILERpoints =7
->>> number_of_skinDepth =7.
->>> Plot1d().plot_static_correction(data_fn = data/edi, 
-                                    frequency_id= reference_frequency,
- 			         number_of_points=FILERpoints,
-                                    number_of_skin_depth = number_of_skinDepth,
-                                    ADD_FILTER =FILTER)
+It is easy to plot static correction using the _**reference frequency**_ by setting the `number_of_points` param for `tma` and  `flma` filters and the `number_of_skin_depth` param for ‘ama’ filter.  To have control of expected results, it’s better to provide dipole length value (in meter) but setting `dipole_length` param. If not provided, dipole length will compute automatically. To plot the three filters at the same time, use the joker ‘*’. For istance: 
+ 
+> from pycsamt.viewer.plot import Plot1d 
+> Plot1d().plot_static_correction(data_fn = 'data/edi', 
+>                                     frequency_id= None,
+>  			         number_of_points=7.,
+>                                     number_of_skin_depth = 7.,
+>                                     ADD_FILTER ='*')
 
-A.3.1. Output corrected edi-files
-To apply filters for uncorrected edi, we use module corr of processing sub-package. The following script allow to write corrected edi files by applying ‘ama’ filter  at 7 skin depths with reference frequency equal to 8192 Hz. 
->>> from csamtpy.ff.processing.corr import shifting
->>> number_of_skin_depth =7.
->>> corr_obj= shifting().write_corrected_edi(data_fn = data/edi, 
+  [***--> ref-out***](#wiki-example-ouput)
+
+As you can see on  [***--> ref-out***](#wiki-example-ouput) and coverage report , the **_reference frequency_** is automattically computed.
+
+> coverage report image 
+
+* **_Output corrected edi-files_**
+
+To apply filters to corrected unclean _***.edi**_ files, and to have control of output files, use module _corr_ of processing sub-package to master all functionalities. For this example, let write corrected **_*.edi_** files by applying the ‘ama’ filter at 7 skin depths with a reference frequency equal to 8192 Hz. 
+
+from pycsamt.ff.processing.corr import shifting
+corr_obj= shifting().write_corrected_edi(data_fn = 'data/edi', 
                              reference_frequency=8192,
                              number_of_skin_depth=7., 
-                             dipole_length =dipoleLength, 
-                             FILTER=’ama’, 
+                             dipole_length =50., 
+                             FILTER='ama', 
                              savepath =savepath )
+  [***--> ref-out***](#wiki-example-ouput)
 
-A.4. Visualize models and write x, y, z iteration files for software modeling’s.  
-Occam input files are created using MTpy softwares and were located in `occam2D` directory and will refer accordingly. 
+[using console scripts](#using-console-scripts) is possible by writting simple command : > put the console image 
+then answer the following questions as input parameters: 
+> image console 
 
-A.4.1. Plot occam2D model indel 
-Visualize a 2D resistivity model at 1km depth   requires a few steps of Python shell: 
->>> plot2d().plot_occam2dModel(
-mesh_fn= data/occam2D/Occam2DMesh, 
-                    	iter_fn = data/occam2D/'ITER17.iter, 
-                    	model_fn = data/occam2D/Occam2DModel, 
-                   	 data_fn = data/occam2D/OccamDataFile.dat, doi =’1km’)
+> coverage report we show 
 
-A.4.1. Output models x,y,z files or Bo Yang file.
-To output model from “golden software” it is possible to add elevation if elevation exists. The following line of codes describes the creation of output model file:
->>> from csamtpy.modeling.occam2d import Iter2Dat as i2d
->>>occam_iter2dat_obj=i2d(mesh_fn= data/occam2D/Occam2DMesh, 
-iter_fn = data/occam2D/ITER17.iter,
- model_fn = data/occam2D/Occam2DModel,
- data_fn = data/occam2D/OccamDataFile.dat)
->>> occam_iter2dat_obj.write_iter2dat_file(doi=’1km’, savepath =savepath )
+It's possible to correct **_*.edi _**data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of  [***--> ref-out-ama-***](#wiki-example-ouput), [***--> ref-out-tma-***](#wiki-example-ouput) and  [***--> ref-out-flma-***](#wiki-example-ouput) and compare  it with 2D unclean map --> [***--> ref-out-***](#wiki-example-ouput). 
 
-A.5. Build ‘pseudo-stratigraphy log’ 
-True resistivity values (in Ω.m) and the layer names got from hydrogeological firms and geological company respectively are included into 2D inversion results. If layer names are not provided, software will give a corresponding layer name from its inner database according to standard electrical rocks properties. For this example, inputs are: 
->>> INPUT_RESISTIVITIES = [66,70, 180, 1000, 3000, 10000, 20000]
->>> INPUT_LAYERS = ['river water', 'fracture zone’, 'granite ', 'Most Weathered', 'Less Weathered']
 
-To build or to output model file, we need a step descent parameter as one of the main parameters to build ‘pseudo-stratigraphy log’. If not given, step descent will be 20% of imaging depth.  The step descent value in meter is the depth is used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces model value to be close by averaging and replaced rho) with input true resistivity values. The step descent for this study is:
->>> STEP_DESCENT = 200 
+ 
+A.4. Visualize models and write x, y, z iteration files for software modeling.  
+Occam input files are created using MTpy software and were located in the `occam2D` directory and will refer accordingly. 
+from pycsamt.gui import corrected_edi
+corrected_edi.main()
 
-The image depth is selected at 1km and we visualized the pseudo sequence at station 43. The following code expect to get the results.  
->>> DOI = 1km 
->>> station_to_visualize =”S43” 
->>>  plot2d().plot_Pseudolog( station_id= station_to_visualize, 
-                            input_resistivities=INPUT_RESISTIVITIES, 
-                            input_layers =INPUT_LAYERS,
-                            step_descent =STEP_DESCENT,
-                            doi =DOI)
+## **_[Modeling with occam2D](#modeling-with-occam2d)_**
 
-A.6. Export stratigraphy model files.  
-To build stratigraphy map or to compare OCCAM2D inversion model with the new 2D resistivity model including true resistivities values, we can decide to export new resistivity model to “Goldern software” and/or “oasis Montaj”. If elevation exists, we can add elevation into elevation parameter.
+* **_Plot occam2D model_**
 
-A.6.1. Export to “Goldern software”. 
-The script below is used to export stratigraphy model to Goldern software(surfer).
->>> from geodrill.geoCore.geodrill import Geodrill
->>> geo_obj = Geodrill(  input_resistivities=INPUT_RESISTIVITIES, 
+The following a few steps of Python shell allow to visualize a 2D resistivity model at doi = 1km depth. 
+> from pcsamt.viewer.plot  import Plot2d 
+> plot2d().plot_occam2dModel(
+> mesh_fn= 'data/occam2D/Occam2DMesh', 
+>                     	iter_fn = 'data/occam2D/ITER17.iter', 
+>                     	model_fn = 'data/occam2D/Occam2DModel', 
+>                    	data_fn = 'data/occam2D/OccamDataFile.dat', doi ='1km', 
+
+if  `show_report` param is set to  `True`, the following report will  be generated and may usefull in groundwater exploration.
+>> show the report 
+
+A console script [> image of console scripts] gives the same result .
+
+
+* **_Output models x,y,z files_**
+ 
+x, y, z model outputs can be used to  “golden software” to plot 2D resitivity model. The following line of codes describes the creation of output model file:
+
+> from pycsamt.modeling.occam2d import Iter2Dat as i2d
+> i2d(mesh_fn= 'data/occam2D/Occam2DMesh', 
+> iter_fn = 'data/occam2D/ITER17.iter',
+>  model_fn = 'data/occam2D/Occam2DModel',
+>  data_fn = 'data/occam2D/OccamDataFile.dat').write_iter2dat_file(doi='1km', savepath =savepath )
+
+[***--> ref-out***](#code reports)
+
+
+ * _**Build ‘pseudo-stratigraphy log’ **_
+
+It's possible to get new resistivity model from  specific values of geological , geophysical and borehole information got on survey area such  **_true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
+True resistivity values (in Ω.m) and the layer names got from hydrogeological firms and geological company respectively can be included in 2D inversion results. If layer names are not provided, the software will give a corresponding layer name  according to standard electrical rock properties located in geodatabase . For instance,  data **'river water'(66,70 Ω.m)**, **'fracture zone'(70-180 Ω.m)**, **'augen gneiss'(180-1235.Ω.m)**, **'altered rock'(1235.-2202 Ω.m)** and  **'granite'(2202.-7000 Ω.m)**  are additional data got in _some-where_ area. 
+
+To build or to output new resistivity model file, we need a `step_descent` parameter which is one of the main parameters to build ‘pseudo-stratigraphy log’. If not given, `step_descent` will be _**20%**_ of imaging depth.  The `step_descent` value in meter is the depth used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces model value to be close to input true resistivity values. The `step_descent` set  for _some-where_ area is **200.m** and the image depth  intend to visualize is **1km** depth at station **43**. The following code gives the expected results. 
+
+> from pycsamt.viewer.plot import Plot2d 
+> INPUT_RESISTIVITIES = [66,70, 180, 1235., 2202., 7000.] 
+> INPUT_LAYERS = ['river water', 'fracture zone', 'augen gneiss', 'altered rock', 'granite']
+> STEP_DESCENT = 200 
+> Plot2d().plot_Pseudolog( mesh_fn= data/occam2D/Occam2DMesh,
+> iter_fn = data/occam2D/ITER17.iter,
+> model_fn = data/occam2D/Occam2DModel,
+> data_fn = data/occam2D/OccamDataFile.dat, station_id= 'S43', 
+>                             input_resistivities=INPUT_RESISTIVITIES, 
+>                             input_layers =INPUT_LAYERS,
+>                             step_descent =STEP_DESCENT,
+>                             doi ='1km')
+
+Have a look of  following outputs report and see [***--> ref-out***](#wiki-example-ouput)
+
+
+* _**Export stratigraphy model files.**_
+
+To build a stratigraphy map or to compare the OCCAM2D inversion model with the new 2D resistivity model including true resistivities values, you can export the new resistivity model to [GoldenSoftware](https://www.goldensoftware.com/products/surfer) and/or [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf). If elevation exists, we can add elevation into the `elevation` parameter.
+
+The script below is used to export stratigraphy model to [Goldern software(surfer)](https://www.goldensoftware.com/products/surfer).
+
+from geodrill.geoCore.geodrill import Geodrill
+geo_obj = Geodrill(  input_resistivities=INPUT_RESISTIVITIES, 
 input_layers =INPUT_LAYERS ,
 step_descent =STEP_DESCENT,
 doi =DOI,
- mesh_fn= data/occam2D/Occam2DMesh,
- iter_fn = data/occam2D/ITER17.iter,
-model_fn = data/occam2D/Occam2DModel,
-data_fn = data/occam2D/OccamDataFile.dat) 
-
->>> geo_obj.to_golden_software(filename =filename , 
+ mesh_fn= 'data/occam2D/Occam2DMesh',
+ iter_fn = 'data/occam2D/ITER17.iter',
+model_fn = 'data/occam2D/Occam2DModel',
+data_fn = 'data/occam2D/OccamDataFile.dat') 
+geo_obj.to_golden_software(filename ='some-where' , 
 to_negative_depth= True, savepath =savepath )
 
-A.6.1. Export to “Oasis montaj software”. 
-To export to ‘oasis’, it is necessary to add station profile coordinates such as easting and northing coordinates values. For this example, we decide to output new model resistivity in Ω.m values to log10 values by setting to_log10 parameter to True. 
->>> geo_obj.to_oasis_montaj (profile_fn = data/ avg/K1.stn,
- to_negative_depth = True,
-to_log10 =True, savepath =savepath)
+To export to (http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf), it is necessary to add station profile coordinates. For this example, we output new model resistivity in Ω.m values to log10 values by setting `to_log10` param  to _True_. 
 
-A.7. Rebuild ‘Borehole or well data and/or geochemistry sample’ 
-To build borehole data from geological information and/or geochemistry sample from survey area. It’s possible build manually stratigraphy log step by step by inputting the value of top and bottom at each stratum. The software could build automatically borehole or well data by setting ‘build_manually_welldata’ parameter to False by adding a log parser *.csv file. An example of parser *.csv file (nbleDH.csv for illustration) is located in data/drill_example_files directory. In this example we use the jocker “*” to let the program build all data i.e. drill collar, drill geology, drill geochemistry sample, drill elevation and azimuth. The following lines of codes gives the expected results: 
->>> from geodrill.geoCore.geodrill import Drill
->>> borehole_obj = Drill (well_filename= data/drill_example_files/ nbleDH.csv, 
-                   		build_manually_welldata= buid_borehole_manually)
->>> borehole_obj.writeDHData(data2write=’*’) 
-                         savepath = savepath)
+> >>> geo_obj.to_oasis_montaj (profile_fn = data/ avg/K1.stn,
+>  to_negative_depth = True,
+> to_log10 =True, savepath =savepath)
 
-A.7. Update and upgrade geodatabase 
-Adding more geological information is an important way to get accuracy about the “pseudo-stratigraphy log “construction as well as the model generation.  ‘update -and-upgrade-geodatabase’ script is located in geoDB directory and not part of the script’s directory. For this example, we give an example to update and upgrade “massive sulphide” as new geological formation into the database. We presume that “massive sulphide” doesn’t not exist in our database. 
-We firstly set ‘massive sulphide’ informations “into an ‘updrade_geo_dict’ dictionary: 
-  >>> upgrade_geo_dict = {'name': ’massive sulphide’,
-'pattern': 258.',
-pat_size': 1.5, 
-'pat_density': .23,
-'pat_thickness': 2., 
-'electrical_props': [1e5 ,  1e3],
- 'hatch': '+.//.Oo',
-'colorMPL': (1.0, 0.25, 0.) 
-}
-Some columns of Database are property of database like ‘rgb’ FGDC , code, label etc. If values are provided, values are systematically rejected.  Then we could upgrade the database following this command line: 
->>> from geodrill.geoDB.sql_recorder import GeoDataBase  
->>> geodatabase_obj= GeoDataBase._add_geo_structure( **upgrade_geo_dict )
+[***--> ref-out***](#code reports)
 
-We can now try to change the old electrical property of massive sufphide by new resistivity range [1e0, 1e-2]. Before update information, user can decide to check whether the geological formation already exists or not. If geological information exists, program will show content information’s through this command line: 
+## **_[Build Borehole or well data and/or geochemistry sample](#rebuild-borehole-and-well)_**
+ 
+To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manually stratigraphy log step by step by inputting the value of top and bottom at each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and adding a log parser **_*.csv file_**. An example of parser**_ *.csv file_** (_nbleDH.csv_ for illustration) is located in _data/drill_example_files_ directory. it's possible to use the jocker “*” to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_ and _azimuth_. The following lines of codes give the expected results: 
+
+from pycsamt.geodrill.geoCore.geodrill import Drill
+borehole_obj = Drill (well_filename= 'data/drill_example_files/nbleDH.csv', 
+                   		build_manually_welldata= False).writeDHData(data2write='*') 
+                                                                            savepath = savepath)
+
+
+#  Update and upgrade the geodatabase 
+
+Adding more geological information is an important way to get accuracy about the “pseudo-stratigraphy log  construction as well as the model generation. Update and upgrade the geodatabase is sensitive , for this reason the main script  _update-and-upgrade-geodatabase.py_  is not part from  _scripts/ _directory and is located in _/pycsamt/geodrill/geoDB_. This is an example to update and upgrade _**'massive sulphide'**_ as a new geological formation into the database. We presume that _**'massive sulfide'**_ does not exist in pyCSAMT database. 
+
+1. We firstly set _massive sulphide_ informations into an ‘updrade_geo_dict’ dictionary:
+ 
+> upgrade_geo_dict = {'name': 'massive sulphide',
+> 'pattern': 258.',
+> pat_size': 1.5, 
+> 'pat_density': .23,
+> 'pat_thickness': 2., 
+> 'electrical_props': [1e5 ,  1e3],
+>  'hatch': '+.//.Oo',
+> 'colorMPL': (1.0, 0.25, 0.) 
+> }
+
+**[Note](#Note):**Some columns are property of database like _rgb _, _FGDC(Digital cartographic Standard for Geological Map Symbolization)_ , _code_, _label_ etc. Values are systematically rejected if given. Use the following line of code to upgrade geodatabase. 
+
+> from pycsamt geodrill.geoDB.sql_recorder import GeoDataBase  
+> geodatabase_obj= GeoDataBase._add_geo_structure( **upgrade_geo_dict )
+
+You can find a following warning if the structure exists. In our case , the structure exists ! 
+
+User can use __reminder_geo_recorder_  method to verify if the structure already exists before updating or upgrading, if exist. For instance : 
 >>> GeoDataBase()._reminder_geo_recorder(‘massive sulphide’)
+
+
+2. The structure exists then let try to change the old **electrical property** of _massive sufphide_ by new resistivity range **[1e0, 1e-2]**. 
 Update is possible through the following script: 
->>> update_geo_dict = {'name': ‘massive sulphide’, 
-'electrical_props': [1e0  ,  1e-2].
- }
->>> GeoDataBase()._update_geo_structure(**update_geo_dict)
+
+> update_geo_dict = {'name': 'massive sulphide', 
+> 'electrical_props': [1e0  ,  1e-2].
+>  }
+> >>> GeoDataBase()._update_geo_structure(**update_geo_dict)
+
+## _**Conclusions **_
+
+We just give an overview of how pyCSAMT work. However many other functionalities can be find by scrolling the whole package such as _straighten out coordinates , write edilog, write avg2j (A.G Jones) files, plot RMS, plot topography azimuth , plot resistivity and phases , plot forward response and residual, etc.._   . 
+Have a fun !
+
+
