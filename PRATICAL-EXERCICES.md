@@ -6,9 +6,9 @@ This section shows some main scripts of pyCSAMT to generate different out-files 
 
 We assume CSAMT raw data were collected from Zonge International Engineering with GDP II multifunctional and raw data are in ***.avg** format (K1.AVG plainly file) without any private proper software for data processing. The location name is *somewhere* and our save path is: ```>>> savepath = data/some-where-outputs ```. The following example will be focused on the representative line 01 of *some-where survey*. To see the reference output after code implementation, click on [***--> ref-out***](#wiki-image)
 
-## _[**How to convert zonge ****.avg*** format   to SEG ****.edi*** format?**](#convert-avg-toedi)_
+## 1. _[**How to convert zonge ****.avg*** format   to SEG ****.edi*** format?**](#convert-avg-toedi)_
 
-* **_Quick analysis E-H-magnitudes with errors propagation_**
+*  **1.1. _Quick analysis E-H-magnitudes with errors propagation_**
 
 Before converting raw data in ****avg*** format, let do a **quick analysis of E-H-magnitudes with errors propagation**. Indeed, visualize resistivity and phase values, **E-H**-magnitudes with errors propagation allow seeing how raw data, as well as its error propagations, are arranged. For this example, we intend to visualize information of line K1 at sites number 1, number 10, and number 20 which mean station id S00, S09, and S19 respectively. Running the following script gives an expected result: 
 ```
@@ -32,7 +32,7 @@ If the raw file (****avg***) file is **F2** (type2) which means the file is part
 
 [Note](#Note) : Mostly **_*.avg_** file comes with the station profile file in **_*.stn_** file which contains the station location easting/northing coordinates values or latitude/longitude values in degree decimals. For the remainder, available CSAMT filters are  **[flma](#flma)**= _fixed length-dipole moving average_ , **[tma](#tma)**=_trimming moving-average_ , **[ama](#ama)**=_adaptative moving average_. **[ss](#ss)** =_static shift removal_ and **[dist](#dist)** = _distorsion removal_ are also useful filters when MT data are provided.
 
-* **_Convert raw avg file to ‘SEG edi file_**
+* **1.2. _Convert raw avg file to ‘SEG edi file_**
 
  To convert raw _*.avg_ file to ‘SEG _*.edi_ file, it’s possible to apply filter by adding the name of the available filter (eg. _‘tma’_ , _‘ama_’ or _‘flma’_ filter) through the argument `apply filter`. In addition, the program could detect which kind of data is provided either **MT** data or **EMAP ** data. The example below is to write plainly _K1.AVG_ file with its station profile file K1.stn to **EMAP** _*.edi _format without apply any filter. 
  
@@ -46,11 +46,11 @@ If the raw file (****avg***) file is **F2** (type2) which means the file is part
 
 **[Note](#note)**: For the following demonstration , **_*.edi_** files generated from _K1.avg_ of line K1 will be used as reference input file, However _K1.avg_ file with station location file(_K1.stn_) can straigtforwardly be used by seeting `profile_stn` param to full path to station profile file (*.stn).
 
-##  **_[Plot Penetration depths 1D & 2D ](#Penetration-depths)_**
+## 2. **_[Plot Penetration depths 1D & 2D ](#Penetration-depths)_**
 
 Visualize a penetration depth (1D or 2D) is a one of useful part of imaging. It gives a better understanding of frequency variations deeper when the magnetic field passes through a conductive or resistive geological structure.
 
-* _**Penetration 1D**_ 
+* _**2.1. Penetration 1D**_ 
 
 From penetration 1D plot, different frequencies can be visualized on the same graphical. If input frequency is not in survey frequency range, it will be interpolated. In this exercice, we randomly selected three frequencies ( 1024Hz, 4096 Hz and 8000 Hz) to visualize penetration 1D at approximating _**1km**_ depth.
 
@@ -61,7 +61,7 @@ From penetration 1D plot, different frequencies can be visualized on the same gr
 
  [***--> ref-out***](#wiki-example-ouput)
 
-* _**Penetration 1D**_
+* _**2.2. Penetration 1D**_
 
 It’s also easier to plot penetration 2D by specifying  the value imaging depth using `doi` parameter (depth of investigation to visualize). For instance, to expect to get more representative frequencies at **1km** imaging, it is better to set the `doi` param to **2km** around 2 times the image depth. For this example, `doi`  is set to 2km.
 
@@ -69,7 +69,7 @@ It’s also easier to plot penetration 2D by specifying  the value imaging depth
 
  [***--> ref-out***](#wiki-example-ouput)
 
-##  **_[Pseudo-cross-section of resistivity and phases](#pseudo-cross-resistivities-and-phases)_**
+## 3. **_[Pseudo-cross-section of resistivity and phases](#pseudo-cross-resistivities-and-phases)_**
  
 Another important part of CSAMT data analysis is pseudo-section of resistivities which reveals information about the structure of the different depths (_Caldwell et al., 2004; Krieger and Peacock, 2014_). The visualization of pseudo-section plot is possible thought the following line of code: 
 `delineate_phase` param in degree and `delineate_resistivity` in ohm-meters are optional parameters. 
@@ -81,11 +81,11 @@ Another important part of CSAMT data analysis is pseudo-section of resistivities
  
   [***--> ref-out***](#wiki-example-ouput)
 
-## **_[Plot static correction and Correct  _*.edi_ file by applying filters](#plot-static-correction)_**
+## 4. **_[Plot static correction and Correct  _*.edi_ file by applying filters](#plot-static-correction)_**
  
 Filters are enumerated above. The reference frequency mentioned in the whole script is the frequency at clean data. It is one main parameter, however, if not given, it will be computed automatically and interpolated if not in the frequency range. 
 
-* **_Plot static correction_**
+* **4.1. _Plot static correction_**
 
 It is easy to plot static correction using the _**reference frequency**_ by setting the `number_of_points` param for `tma` and  `flma` filters and the `number_of_skin_depth` param for ‘ama’ filter.  To have control of expected results, it’s better to provide dipole length value (in meter) but setting `dipole_length` param. If not provided, dipole length will compute automatically. To plot the three filters at the same time, use the joker ‘*’. For istance: 
  
@@ -102,7 +102,7 @@ As you can see on  [***--> ref-out***](#wiki-example-ouput) and coverage report 
 
 > coverage report image 
 
-* **_Output corrected edi-files_**
+* **4.2. _Output corrected edi-files_**
 
 To apply filters to corrected unclean _***.edi**_ files, and to have control of output files, use module _corr_ of processing sub-package to master all functionalities. For this example, let write corrected **_*.edi_** files by applying the ‘ama’ filter at 7 skin depths with a reference frequency equal to 8192 Hz. 
 
@@ -130,9 +130,9 @@ Occam input files are created using MTpy software and were located in the `occam
 from pycsamt.gui import corrected_edi
 corrected_edi.main()
 
-## **_[Modeling with occam2D](#modeling-with-occam2d)_**
+## 5. **_[Modeling with occam2D](#modeling-with-occam2d)_**
 
-* **_Build Occam2D inputfiles_**
+* **5.1. _Build Occam2D inputfiles_**
 
 pyCSAMT  straightforwardly  calls **[MTpy](https://github.com/MTgeophysics/mtpy)** toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If **[MTpy](https://github.com/MTgeophysics/mtpy)** is not installed yet,  call the `buildingInputfiles` from `occam2d_write` module automatically install _MTpy_ with its dependencies. To avoid conflict, it's better to set a new virtual environment when using a modeling package. It's possible to build  occam2d input files(_'Occam2DMesh'_, _'Occam2DModel_', _' Startup'_,_'OccamDataFile.dat'_) by using a console script entering the parameters.
 
@@ -162,7 +162,7 @@ For demonstration, we specified all parameter values to have control of what we 
 [following output image]
 
 
-* **_Plot occam2D model_**
+* **5.2. _Plot occam2D model_**
 
 The following a few steps of Python shell allow to visualize a 2D resistivity model at doi = 1km depth. 
 > from pcsamt.viewer.plot  import Plot2d 
@@ -178,7 +178,7 @@ if  `show_report` param is set to  `True`, the following report will  be generat
 A console script [> image of console scripts] gives the same result .
 
 
-* **_Output models x,y,z files_**
+* **5.3. _Output models x,y,z files_**
  
 x, y, z model outputs can be used to  “golden software” to plot 2D resitivity model. The following line of codes describes the creation of output model file:
 
@@ -191,7 +191,7 @@ x, y, z model outputs can be used to  “golden software” to plot 2D resitivit
 [***--> ref-out***](#code reports)
 
 
- * _**Build ‘pseudo-stratigraphy log’ **_
+ * _**5.4. Build ‘pseudo-stratigraphy log’ **_
 
 It's possible to get new resistivity model from  specific values of geological , geophysical and borehole information got on survey area such  **_true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
 True resistivity values (in Ω.m) and the layer names got from hydrogeological firms and geological company respectively can be included in 2D inversion results. If layer names are not provided, the software will give a corresponding layer name  according to standard electrical rock properties located in geodatabase . For instance,  data **'river water'(66,70 Ω.m)**, **'fracture zone'(70-180 Ω.m)**, **'augen gneiss'(180-1235.Ω.m)**, **'altered rock'(1235.-2202 Ω.m)** and  **'granite'(2202.-7000 Ω.m)**  are additional data got in _some-where_ area. 
@@ -214,7 +214,7 @@ To build or to output new resistivity model file, we need a `step_descent` param
 Have a look of  following outputs report and see [***--> ref-out***](#wiki-example-ouput)
 
 
-* _**Export stratigraphy model files.**_
+* _**5.5. Export stratigraphy model files.**_
 
 To build a stratigraphy map or to compare the OCCAM2D inversion model with the new 2D resistivity model including true resistivities values, you can export the new resistivity model to [GoldenSoftware](https://www.goldensoftware.com/products/surfer) and/or [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf). If elevation exists, we can add elevation into the `elevation` parameter.
 
@@ -240,7 +240,7 @@ To export to (http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_mon
 
 [***--> ref-out***](#code reports)
 
-## **_[Build Borehole or well data and/or geochemistry sample](#rebuild-borehole-and-well)_**
+## **5.6. _[Build Borehole or well data and/or geochemistry sample](#rebuild-borehole-and-well)_**
  
 To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manually stratigraphy log step by step by inputting the value of top and bottom at each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and adding a log parser **_*.csv file_**. An example of parser**_ *.csv file_** (_nbleDH.csv_ for illustration) is located in _data/drill_example_files_ directory. it's possible to use the jocker “*” to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_ and _azimuth_. The following lines of codes give the expected results: 
 
@@ -250,7 +250,7 @@ borehole_obj = Drill (well_filename= 'data/drill_example_files/nbleDH.csv',
                                                                             savepath = savepath)
 
 
-#  Update and upgrade the geodatabase 
+## 6. **_[Update and upgrade the geodatabase](#uupdate-upgrade)_**
 
 Adding more geological information is an important way to get accuracy about the “pseudo-stratigraphy log  construction as well as the model generation. Update and upgrade the geodatabase is sensitive , for this reason the main script  _update-and-upgrade-geodatabase.py_  is not part from  _scripts/ _directory and is located in _/pycsamt/geodrill/geoDB_. This is an example to update and upgrade _**'massive sulphide'**_ as a new geological formation into the database. We presume that _**'massive sulfide'**_ does not exist in pyCSAMT database. 
 
