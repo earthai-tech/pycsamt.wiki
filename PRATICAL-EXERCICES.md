@@ -1,3 +1,8 @@
+# Table of contents 
+
+### [_**How to convert zonge _*.avg_ format to SEG _*.edi_ format?**_](#how-to-convert-zonge-avg-format-to-SEG-edi-format?)
+### [Modeling with occam2D](modeling-with-occam2d)
+
 # HOW pyCSAMT WORKS?
 
 This section shows some main scripts of pyCSAMT to generate different out-files and plots visualization. Example data sets and command-line scripts are a part of the pyCSAMT package in [Git repository](https://github.com/WEgeophysics/pyCSAMT) and can be found in the [data directory](https://github.com/WEgeophysics/pyCSAMT/tree/master/data). For the remainder of this exercise, we refer to the [data directory](https://github.com/WEgeophysics/pyCSAMT/tree/master/data), our current working directory is pyCSAMT, and we thus refer to the locations. At the time, this wiki page is written, pyCSAMT has not deployed to [PyPi](https://pypi.org/) server yet, but the process is in progress waiting for scientific paper publication, However, some internal console scripts are still running, but the full functionalities are found by scrolling the whole modules or using ***_.py*** files in [scripts](https://github.com/WEgeophysics/pyCSAMT/tree/master/scripts) directory.  For this exercise, both (console scripts or power full shell command) will be used to get expected results.
@@ -6,7 +11,7 @@ This section shows some main scripts of pyCSAMT to generate different out-files 
 
 We assume CSAMT raw data were collected from Zonge International Engineering with GDP II multifunctional and raw data are in ***.avg** format (K1.AVG plainly file) without any private proper software for data processing. The location name is *somewhere* and our save path is: ```>>> savepath = data/some-where-outputs ```. The following example will be focused on the representative line 01 of *some-where survey*. To see the reference output after code implementation, click on [***--> ref-out***](#wiki-image)
 
-## 1. _[**How to convert zonge ****.avg*** format   to SEG ****.edi*** format?**](#convert-avg-toedi)_
+## 1. _**How to convert zonge _*.avg_ format to SEG _*.edi_ format?**_
 
 *  **1.1. _Quick analysis E-H-magnitudes with errors propagation_**
 
@@ -106,7 +111,7 @@ It's possible to correct **_*.edi _** data by applying differents filters so to 
 
 
 
-## 5. **_[Modeling with occam2D](#modeling-with-occam2d)_**
+## 5. _**Modeling with occam2D**_
 
 * **5.1. _Build Occam2D inputfiles_**
 
