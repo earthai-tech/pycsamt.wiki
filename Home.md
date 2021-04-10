@@ -1,6 +1,5 @@
-Welcome to the pyCSAMT wiki!
+# Welcome to the pyCSAMT wiki!
 
-# Overview of CSAMT and pyCSAMT 
 
 ## [What's CSAMT?](#what-s-csamt?)
 
@@ -16,13 +15,18 @@ The software deals with more than 150  geological structures and electrical prop
 
 pyCSAMT, actually only works in [far field](https://electronics.stackexchange.com/questions/487691/why-are-e-and-b-field-in-phase-in-far-field-electromagnetic-wave-propagation). Furthermore, it uses [OCCAM2D](https://marineemlab.ucsd.edu/Projects/Occam/index.html) open-source software as modeling software. Nevertheless,several  outputs are provided for other external modeling software like [MTpy](https://github.com/MTgeophysics/mtpy), [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf)and [GoldenSoftware](https://www.goldensoftware.com/products/surfer).
 
- ***Please consult other pages for further pieces of information!***
+### Please consult other pages for further pieces of information!
+
+* [Instalation guide](#https://github.com/WEgeophysics/pyCSAMT/wiki/pyCSAMT-installation-guide-for-Windows--and-Linux)
+* [pratical exercices](https://github.com/WEgeophysics/pyCSAMT/wiki/Pratical-exercices)
+* [Synopsis of pyCSAMT sub-packages](#https://github.com/WEgeophysics/pyCSAMT/wiki/Synopsis-of-pyCSAMT-sub-packages)
+* [References](#https://github.com/WEgeophysics/pyCSAMT/wiki/References)
+
 
 Useful links to writing your own wiki pages:
-
-* [For documenting your project on GitHub](https://guides.github.com/features/wikis/) 
- : https://guides.github.com/features/wikis/
-* [For editing wiki content](https://docs.github.com/en/communities/documenting-your-project-with-wikis/editing-wiki-content): https://help.github.com/articles/adding-images-to-wikis/
+* For documenting your project on GitHub: https://guides.github.com/features/wikis/) 
+* For editing wiki content: https://docs.github.com/en/communities/documenting-your-project-with-wikis/editing-wiki-content 
+* For adding images to wikis:  https://help.github.com/articles/adding-images-to-wikis/
 
 
 
