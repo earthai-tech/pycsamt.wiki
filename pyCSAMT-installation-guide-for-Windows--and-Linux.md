@@ -37,7 +37,7 @@ Creating a new environment with Anaconda GUI following steps below.
 * In the left sidebar, select Environments, then at the bottom of the window select Create
 * Give your new environment a suitable name and select Python 3.7 as the package, then press the green Create button to confirm:
 
-![IstallationGUI](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui.png)
+![IstallationGUI](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui.PNG)
 
 If you want to install `mtpy` manually as additional dependency, follow the following step below  or click on the link to [MTpy installation guide](#https://github.com/MTgeophysics/mtpy/wiki/MTPy-installation-guide-for-Windows-10-and-Ubuntu-18.04): 
 
@@ -47,11 +47,11 @@ Select  also the checkboxes next to  `gdal` and ` libgdal `, then click the Appl
 A window will display confirming dependencies to install, click Apply
 Repeat the process for the following additional packages: `geopandas`, `netcdf4` and `pyyaml`. 
 
-![IstallationGUI2](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui2.png)
+![IstallationGUI2](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui2.PNG)
 
 it's possible to run pycsamt in Anaconda Navigator  from within tthe new environment created and all will have access to pycsamt. The example below rshow the effectiveness to run pycsamt on Spyder through Anaconda Navigator . 
 
-![IstallationGUI3](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/spydergui.png)
+![IstallationGUI3](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/spydergui.PNG)
 
 ## On linux (Ubuntu 18.04) 
 
