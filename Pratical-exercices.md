@@ -1,11 +1,11 @@
 # **TABLE OF CONTENTS**
 
-### 1. [**Introduction**](#introduction)
-### 2. [**How to convert zonge _*.avg_ format to SEG _*.edi_ format?**](#how-to-convert-zonge-avg-format-to-SEG-edi-format)
+### 1. [Introduction](#introduction)
+### 2. [How to convert zonge _*.avg_ format to SEG _*.edi_ format?](#how-to-convert-zonge-avg-format-to-SEG-edi-format)
 
-  * 2.1. [**Quick analysis of E-H-magnitudes with errors propagation**](#quick-analysis-of-e-h-magnitudes-with-errors-propagation)
+  * 2.1. [Quick analysis of E-H-magnitudes with errors propagation](#quick-analysis-of-e-h-magnitudes-with-errors-propagation)
 
-  * 2.2. [**Convert raw _*.avg_ file to SEG _*.edi_ file**](#convert-raw-avg-file-to-seg-edi-file)
+  * 2.2. [Convert raw _*.avg_ file to SEG _*.edi_ file](#convert-raw-avg-file-to-seg-edi-file)
 
 ### 3. [Plot Penetration depths 1D & 2D ](#plot-penetration-depths-1d--2d)
 
@@ -21,11 +21,11 @@
 
 * 5.2. [Output corrected edi-files](#output-corrected-edi-files)
 
-### 6. [**Modeling with occam2D**](#modeling-with-occam2d)
+### 6. [Modeling with occam2D](#modeling-with-occam2d)
 
-* 6.1. [**_Build OccamD inputfiles_**](#build-occamd-inputfiles)
+* 6.1. [Build OccamD inputfiles](#build-occamd-inputfiles)
 
-* 6.2. [**Plot occam2D model**](#plot-occamd-model)
+* 6.2. [Plot occam2D model](#plot-occamd-model)
 
 * 6.3. [Output models x,y,z files](#output-models-xyz-files)
 
@@ -35,9 +35,9 @@
 
 * 6.6. [Build Borehole or well data and/or geochemistry sample](#build-borehole-or-well-data-andor-geochemistry-sample)
 
-### 7. [_**Update and upgrade GeoDataBase**_](#update-and-upgrade-the-geodatabase)
+### 7. [Update and upgrade GeoDataBase](#update-and-upgrade-the-geodatabase)
 
-### 8. [_**Conclusions**_](#conclusions)
+### 8. [Conclusions](#conclusions)
 
 
 # _**Introduction**_
@@ -143,7 +143,7 @@ then answer the following questions as input parameters:
 
 ![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
 
-It's possible to correct **_*.edi _** data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of  [***--> ref-out-ama-***](#wiki-example-ouput), [***--> ref-out-tma-***](#wiki-example-ouput) and  [***--> ref-out-flma-***](#wiki-example-ouput) and compare  it with 2D unclean map --> [***--> ref-out-***](#wiki-example-ouput). 
+It's possible to correct **_*.edi _** data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of  [***--> ref-out-ama-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-ama.png), [***--> ref-out-tma-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png) and  [***--> ref-out-flma-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) and compare  it with 2D unclean map --> [***--> ref-out-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
 
 # [_**Modeling with occam2D**_](#https://pycsamt.readthedocs.io/en/latest/modeling.html#package-modeling)
 
