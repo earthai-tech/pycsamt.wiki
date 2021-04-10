@@ -65,7 +65,7 @@ If the raw file (****avg***) file is **F2** (type2) which means the file is part
 
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/data/avg/K2_2_to_1.avg)
 
-[Note](#Note) : Mostly **_*.avg_** file comes with the station profile file in **_*.stn_** file which contains the station location easting/northing coordinates values or latitude/longitude values in degree decimals. For the remainder, available CSAMT filters are  [_flma_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_FLMA)= _fixed length-dipole moving average_ , **[_tma_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_TMA)=_trimming moving-average_ , [_ama_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_AMA)=_adaptative moving average_. [ss](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi) =_static shift removal_ and [_dist_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)= _distorsion removal_ are also useful filters when MT data are provided.
+[Note](#Note) : Mostly **_*.avg_** file comes with the station profile file in **_*.stn_** file which contains the station location easting/northing coordinates values or latitude/longitude values in degree decimals. For the remainder, available CSAMT filters are  [_flma_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_FLMA)= _fixed length-dipole moving average_ , **[_tma_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_TMA)=_trimming moving-average_ , [_ama_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_AMA)=_adaptative moving average_. [ss](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi) =_static shift removal_ and [_dist_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)= _distorsion removal_ are also useful filters when MT data are provided.
 
 ##  [**_Convert raw _*.avg_ file to SEG _*.edi_ file_**](https://pycsamt.readthedocs.io/en/latest/csamt.html#pycsamt.ff.core.avg.Avg.avg_to_edifile)
 
@@ -77,11 +77,11 @@ If the raw file (****avg***) file is **F2** (type2) which means the file is part
 
 **[Note](#note)**: For the following demonstration , **_*.edi_** files generated from _K1.avg_ of line K1 will be used as reference input file, However _K1.avg_ file with station location file(_K1.stn_) can straightforwardly be used by setting `profile_stn` param to the full path to station profile file (*.stn).
 
-# [_**Plot Penetration depths 1D & 2D**_](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot)
+# [_**Plot Penetration depths 1D & 2D**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot)
 
 Visualize a penetration depth (1D or 2D) is one of the useful parts of imaging. It gives a better understanding of frequency variations deeper when the magnetic field passes through a conductive or resistive geological structure.
 
-## [_**Penetration 1D**_](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.penetration1D)
+## [_**Penetration 1D**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.penetration1D)
 
 From the penetration 1D plot, different frequencies can be visualized on the same graphical. If the input frequency is not in the survey frequency range, it will be interpolated. In this exercise, we randomly selected three frequencies ( 1024Hz, 4096 Hz, and 8000 Hz) to visualize penetration 1D at approximating _**1km**_ depth.
 
@@ -90,7 +90,7 @@ From the penetration 1D plot, different frequencies can be visualized on the sam
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1_p1d.png)
 
-## [_**Penetration 2D**_](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.penetration2D)
+## [_**Penetration 2D**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.penetration2D)
 
 It’s also easier to plot penetration 2D by specifying the value imaging depth using `doi` parameter (depth of investigation to visualize). For instance, to expect to get more representative frequencies at **1km** imaging, it is better to set the `doi` param to **2km** around 2 times the image depth. For this example, `doi`  is set to 2km.
 
@@ -98,7 +98,7 @@ It’s also easier to plot penetration 2D by specifying the value imaging depth 
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1_p2d.PNG)
 
-# [_**Pseudo-cross-section of resistivity and phase**_](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.pseudocrossResPhase)
+# [_**Pseudo-cross-section of resistivity and phase**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.pseudocrossResPhase)
  
 Another important part of CSAMT data analysis is the pseudo-section of resistivities which reveals information about the structure of the different depths (_Caldwell et al., 2004; Krieger and Peacock, 2014_). The visualization of pseudo-section plot is possible through the following line of code: 
 `delineate_phase` param in degree and `delineate_resistivity` in ohm-meters are optional parameters. 
@@ -107,11 +107,11 @@ Another important part of CSAMT data analysis is the pseudo-section of resistivi
  
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png)
 
-## [_**Plot static correction and correct  _*.edi_ file by applying filters**_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
+## [_**Plot static correction and correct  _*.edi_ file by applying filters**_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
  
 Filters are enumerated above. The reference frequency mentioned in the whole script is the frequency at clean data. It is one main parameter, however, if not given, it will be computed automatically and interpolated if not in the frequency range. 
 
-##  [**_Plot static correction_**](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.plot_static_correction)
+##  [**_Plot static correction_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.plot_static_correction)
 
 It is easy to plot static correction using the _**reference frequency**_ by setting the `number_of_points` param for `tma` and  `flma` filters and the `number_of_skin_depth` param for ‘ama’ filter.  To have control of expected results, it’s better to provide dipole length value (in meter) but setting `dipole_length` param. If not provided, dipole length will compute automatically. To plot the three filters at the same time, use the joker ‘*’. For instance: 
  
@@ -123,17 +123,18 @@ As you can see below the **_reference frequency_** is automatically computed.
 
 ![k1_pstatcor_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_pstatcor_resp.PNG)
 
-##  [**_Output corrected edi-files_**](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
+##  [**_Output corrected edi-files_**](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
 
 To apply filters to corrected unclean _***.edi**_ files, and to have control of output files, use module _corr_ of processing sub-package to master all functionalities. For this example, let write corrected **_*.edi_** files by applying the ‘ama’ filter at 7 skin depths with a reference frequency equal to 8192 Hz. 
 
 ![corrected_edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_corrected_edi.PNG)
 
-  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputEDIFiltered_TMA)
+ [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputEDIFiltered_TMA)
 
 It's possible to use a simple console scripts command : 
 
-![c2_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console%20script%203.PNG) or 
+![c2_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console%20script%203.PNG)
+ or 
 ![corredi_command](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console%20script%202.PNG) 
 
 then answer the following questions as input parameters: 
@@ -209,7 +210,7 @@ The console script below does the same task.
 
 ![plot pseudoconsole](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20plot%20psedosequence.PNG)
 
-## [_**Export stratigraphy model files**_](#https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
+## [_**Export stratigraphy model files**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
 
 To build a stratigraphy map or to compare the OCCAM2D inversion model with the new 2D resistivity model including true resistivities values, you can export the new resistivity model to [GoldenSoftware](https://www.goldensoftware.com/products/surfer) and/or [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf). If elevation exists, we can add elevation into the `elevation` parameter.
 
@@ -226,7 +227,7 @@ To export to [Oasis monaj](http://updates.geosoft.com/downloads/files/how-to-gui
 ![consolescripts2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20export%20to%20golden%20sof.PNG)
 ![consolescripts write to occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20write%20occam2d%20oas.PNG)
 
-# **_[Build Borehole or well data and/or geochemistry sample](#https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geosurface)_**
+# **_[Build Borehole or well data and/or geochemistry sample](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geosurface)_**
  
 To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manually stratigraphy log step by step by inputting the value of top and bottom at each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and adding a log parser **_*.csv file_**. An example of parser**_ *.csv file_** (_nbleDH.csv_ for illustration) is located in _data/drill_example_files_ directory. it's possible to use the jocker “*” to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_ and _azimuth_. The following lines of codes give the expected results: 
 
@@ -258,7 +259,7 @@ Update is possible through the following script:
 
 ![update](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/udate%20successed.PNG)
 
-_**Conclusions**_
+# _**Conclusions**_
 
 We just give an overview of how pyCSAMT works. However many other functionalities can be found by scrolling the whole package such as **_straighten out coordinates, write edilog, write avg2j (A.G Jones) files, plot RMS, plot topography azimuth, plot resistivity, and phases, plot forward response and residual, etc.._**. 
 Have fun!
