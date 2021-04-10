@@ -1,6 +1,6 @@
-# Synopsis of pyCSAMT sub-packages 
+# overview
 
-pyCSAMT toolbox is structured in three (03) main sub-packages with different roles:  **_# ff_**, **_geodrill_** and _**viewer**_ sub-packages. _** ff**_ sub-packages is mainly focused on CSAMT far-field data processing and inversion while the _**geodrill**_ sub-package dealt with geology formations as well as boreholes and wells data. The _**viewer**_ sub-package only dealt with visualization (1D and 2D). 
+pyCSAMT toolbox is structured in three (03) main sub-packages with different roles:  **_# ff_**, **_geodrill_** and _**viewer**_ sub-packages. _**ff**_ sub-packages is mainly focused on CSAMT far-field data processing and inversion while the _**geodrill**_ sub-package dealt with geology formations as well as boreholes and wells data. The _**viewer**_ sub-package only dealt with visualization (1D and 2D). 
 
 Overall, the number of sub-packages is estimated at seven **(7)** which brings basic features in classes, methods, and functions. pyCSAMT sub_package organization is already considering its future extension and the implementation of future projects such as data processing in near-field and transition zone where penetration depth does not depend on frequency but rather on geometry. The seven(7) sub-packages are enumerated below:
 
