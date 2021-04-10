@@ -146,14 +146,14 @@ then answer the following questions as input parameters:
 It's possible to correct **_*.edi _** data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of:
 
 * [**_-->ref-out-ama_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-ama.png), 
-* [**_--> ref-out-tma_**](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png)
-* [**_-->ref-out-flma_**](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) 
+* [**_--> ref-out-tma_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png)
+* [**_-->ref-out-flma_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) 
 
-and compare  it with 2D unclean map   [_**-->ref-out**_](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
+and compare  it with 2D unclean map   [_**-->ref-out**_](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
 
-# [_**Modeling with occam2D**_](#https://pycsamt.readthedocs.io/en/latest/modeling.html#package-modeling)
+# [_**Modeling with occam2D**_](https://pycsamt.readthedocs.io/en/latest/modeling.html#package-modeling)
 
-## [**_Build Occam2D inputfiles_**](#https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles)
+## [**_Build Occam2D inputfiles_**](https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles)
 
 pyCSAMT  straightforwardly  calls **[MTpy](https://github.com/MTgeophysics/mtpy)** toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If **[MTpy](https://github.com/MTgeophysics/mtpy)** is not installed yet,  call the `buildingInputfiles` from `occam2d_write` module automatically install _MTpy_ with its dependencies. To avoid conflict, it's better to set a new virtual environment when using a modeling package. It's possible to build  occam2d input files(_'Occam2DMesh'_, _'Occam2DModel_', _' Startup'_,_'OccamDataFile.dat'_) by using a console script entering the parameters.
 
@@ -167,7 +167,7 @@ For demonstration, we specified all parameter values to have control of what we 
 ![occaminpu_output](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/following%20output%20ocam%20inputfiles.PNG)
 
 
-##  [**_Plot occam2D model_**](#https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.plot_occam2dModel)
+##  [**_Plot occam2D model_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.plot_occam2dModel)
 
 The following a few steps of Python shell allow visualizing a 2D resistivity model at `doi` = 1km depth.
  
@@ -192,7 +192,7 @@ x, y, z model outputs can be used to plot 2D resitivity model with _golden softw
 ![i2d report](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/iter_2d_code_resp.PNG)
 
 
-##  [_**Build pseudo-stratigraphy log**_](#https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill.geo_build_strata_logs)
+##  [_**Build pseudo-stratigraphy log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill.geo_build_strata_logs)
 
 It's possible to get a new resistivity model from specific values of geological, geophysical and borehole information got on survey area such  **_true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
 True resistivity values (in Ω.m) and the layer names got from hydrogeological firms and geological company respectively can be included in 2D inversion results. If layer names are not provided, the software will give a corresponding layer name according to standard electrical rock properties located in the geodatabase. For instance,  data **'river water'(66,70 Ω.m)**, **'fracture zone'(70-180 Ω.m)**, **'Augen gneiss'(180-1235.Ω.m)**, **'altered rock'(1235.-2202 Ω.m)** and  **'granite'(2202.-7000 Ω.m)**  are additional data got in _some-where_ area. 
