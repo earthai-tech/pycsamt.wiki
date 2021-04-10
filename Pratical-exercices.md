@@ -143,7 +143,13 @@ then answer the following questions as input parameters:
 
 ![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
 
-It's possible to correct **_*.edi _** data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of  [***--> ref-out-ama-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-ama.png), [***--> ref-out-tma-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png) and  [***--> ref-out-flma-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) and compare  it with 2D unclean map --> [***--> ref-out-***](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
+It's possible to correct **_*.edi _** data by applying differents filters so to compare expected results by using `Plot2d().pseudocrossResPhase() function`.See the expected results of:
+
+* [**_-->ref-out-ama_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-ama.png), 
+* [**_--> ref-out-tma_**](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png)
+* [**_-->ref-out-flma_**](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) 
+
+and compare  it with 2D unclean map   [_**-->ref-out**_](#https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
 
 # [_**Modeling with occam2D**_](#https://pycsamt.readthedocs.io/en/latest/modeling.html#package-modeling)
 
