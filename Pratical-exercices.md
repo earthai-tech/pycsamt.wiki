@@ -181,7 +181,9 @@ The console script gives the same result.
 
 ![console scripts](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20plot%20model.PNG)
 
-## **_Output models x,y,z files_**
+[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/model_with%20occam2D.png)
+
+## [**_Output models x,y,z files_**](#https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.Iter2Dat)
  
 x, y, z model outputs can be used to plot 2D resitivity model with _golden software _. The following line of codes describes the creation of output model file:
 
