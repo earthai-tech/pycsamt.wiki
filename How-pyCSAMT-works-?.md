@@ -204,7 +204,7 @@ To build or to output a new resistivity model file, we need a `step_descent` par
 
 Have a look at the following outputs report and see [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/pseudo_seq.PNG)
 
-![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/plot_pseudo-log_2_ouput.PNG)
+![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
 The console script below does the same task. 
 
