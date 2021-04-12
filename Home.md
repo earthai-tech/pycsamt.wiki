@@ -18,7 +18,7 @@ pyCSAMT, actually only works in [far field](https://electronics.stackexchange.co
 ### Please visit other pages for further details
 
 * [Installation guide](https://github.com/WEgeophysics/pyCSAMT/wiki/pyCSAMT-installation-guide-for-Windows--and-Linux)
-* [Codes Implementation](https://github.com/WEgeophysics/pyCSAMT/wiki/Pratical-exercices)
+* [Codes implementation](https://github.com/WEgeophysics/pyCSAMT/wiki/Pratical-exercices)
 * [Synopsis of pyCSAMT sub-packages](https://github.com/WEgeophysics/pyCSAMT/wiki/Synopsis-of-pyCSAMT-sub-packages)
 * [References](https://github.com/WEgeophysics/pyCSAMT/wiki/References)
 
