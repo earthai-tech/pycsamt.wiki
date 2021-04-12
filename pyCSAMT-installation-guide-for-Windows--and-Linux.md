@@ -26,7 +26,7 @@ After the steps above are carried out successfully :
 
 * change your directory to the location where you want  `pycsamt` code to be cloned to the Anaconda terminal (like a Windows command prompt)
 * type `DRIVE_LETTER:` to change to the appropriate drive and  `cd path\to\directory` to change directories.
-* Run the command git clone https://www.github.com/WEgeophysics/pyCSAMT
+* Run the command `git clone https://www.github.com/WEgeophysics/pyCSAMT`
 * Once cloned, move into the cloned pyCSAMT directory with `cd pyCSAMT`
 
 ###  Installation using Anaconda GUI 
