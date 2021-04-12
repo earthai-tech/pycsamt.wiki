@@ -1,4 +1,4 @@
-# **TABLE OF CONTENTS**
+# **Contents**
 
 ### 1. [Introduction](#introduction)
 ### 2. [How to convert zonge _*.avg_ format to SEG _*.edi_ format?](#how-to-convert-zonge-avg-format-to-SEG-edi-format)
