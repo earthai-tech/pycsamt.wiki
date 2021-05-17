@@ -82,8 +82,8 @@ When using PyPI release, an additional step is required (thin now, you may skip 
 
 ## About PyPi Installation
 
-A [PyPi release](#https://pypi.org/project/pycsamt/) of pyCSAMT is not available yet.The work is in progress to deploy and to substitute installing from the repository with installing from PyPi using:
+A [PyPi release](https://pypi.org/project/pycsamt/) of pyCSAMT is also available  and can be installed using:
 
-* `pip install pyscamt`
+* `pip install pycsamt`
 
-At the current time, this is not recommended as the PyPi release is not available yet. It is recommended to install from the repository to get the latest development code. 
+However, it is recommended to install from the repository to get the latest development code. 
