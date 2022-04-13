@@ -161,7 +161,7 @@ Processing().correct_edi(data_fn = 'data/edi',
 
 It's possible to use a console script command via 
 ```
-$ correctedi data/edi -ft ama -f 8192 -dl 50 --nskin 7 -dl --savepath=savepath
+$ correctedi data/edi -ft ama -f 8192 -dl 50 --nskin 7 -dl 50 --savepath=savepath
 ``` 
 
 ![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
@@ -178,59 +178,164 @@ and you could possibly compare the results above with a 2D unclean map here [_**
 
 ## [**_Build Occam2D inputfiles_**](https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles)
 
-For the remainder, pyCSAMT can straightforwardly call [MTpy](https://github.com/MTgeophysics/mtpy) toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If [MTpy](https://github.com/MTgeophysics/mtpy) is not installed yet,  it's feasible to forthright  run `pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles` to get  `mtpy`  automatically installed. However to avoid conflict of packages, it's better to set a new virtual environment when using a modeling package ([see installation guide](https://github.com/WEgeophysics/pyCSAMT/wiki/pyCSAMT-installation-guide-for-Windows--and-Linux_). Furthermore, occam2d input files (_Occam2DMesh_, _Occam2DModel_, _Startup'_,_'OccamDataFile.dat'_)  can build by entering input parameters in a console script.
+For the remainder, pyCSAMT can straightforwardly call [MTpy](https://github.com/MTgeophysics/mtpy) toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If [MTpy](https://github.com/MTgeophysics/mtpy) is not installed yet,  it's feasible to forthright  run `pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles` to get  `mtpy`  automatically installed. However to avoid conflict of packages, it's better to set a new virtual environment when using a modeling package ([see installation guide](https://github.com/WEgeophysics/pyCSAMT/wiki/pyCSAMT-installation-guide-for-Windows--and-Linux_). Furthermore, occam2d input files (_Occam2DMesh_, _Occam2DModel_, _Startup'_,_'OccamDataFile.dat'_)  can build by entering input parameters in a console script ``` $ occambuildinputs --help ```
 
-![ocminpu](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/create%20occam%20input%20from%20console.PNG)
-
-For demonstration, we specified all parameter values to have control of what we expect to get. However, for the CSAMT survey, some parameters are defaults and optional.
+For demonstration, we specified all parameter values to have control of what we are expected to get. 
  
-![build occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/build_occam.PNG)
-
+``` 
+from  pycsamt.modeling.occam2d import occam2d_write
+occam2d_write.buildingInputfiles(edi_fn ='data/edi',
+                            n_layers = 31 , 
+                            iteration_to_run= 100., 
+                            resistivity_start = 1., 
+                            res_tm_err= 10., 
+                            phase_tm_err= 20., 
+                            occam_mode= '6,
+                            cell_width = 5 , 
+                            z1_layer =5., 
+                            z_target = 1100., 
+                            x_pad_multiplier = 1.7, 
+                            trigger =1.12,
+                            z1_layer =5., 
+                            z_target = 1100.,  
+                            z_bottom =5000., 
+                            trigger =1.12,
+                            geoelectric_strike= 34 z_bottom =5000.,
+                            intp_freq_logspace =(-1, 4, 17), 
+                            interpolate_freq= True,  
+                        )
+```
+To turn it into a command line, it should be 
+```
+$ occambuildinputs data/edi -nl 31 -niter 100 -rho0 1. -ertm 10. -eptm 20. -mode 6 -cw 5 -xpad 1.7 -z1 5 -z 1100 --z-bottom=5000 --brick-trigger=1.12 --strike=34 --ifreqrange -1 4 17 --ifreq  
+``` 
+However, for the CSAMT survey, the parameters aforementioned are default so just merely run ``` $ occambuildinputs data/edi ``` to build the default files. To have full control of the model input files, it is recommended to provide specific parameters. 
 
 ![occaminpu_output](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/following%20output%20ocam%20inputfiles.PNG)
 
+##  [**_Plot fitting curves_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.modeling.occam2d.Plot2d.plotResponse )
+
+ An illustration of some fitting curves of resistivity and phase inversion after applying to observed data the static shift correction. 
+```
+from pycsamt.modeling.occam2d import plotResponse 
+resPath =r'data/inversionFiles'                  # path to (data and response) inversion files (data and response) for each line
+_=plotResponse(data_fn =resPath,
+                stations = ['S00', 'S04', 's08', 'S12'],  # sites to visualize 
+                  rms =['1.013', '1.451', '1.00', '1.069'], # rms of each line
+                 error_type ='resi' )
+``` 
+Click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/examplefitcurves.png) to see the reference output. 
 
 ##  [**_Plot occam2D model_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.plot_occam2dModel)
 
-With few steps of the Python shell, we can visualize a 2D resistivity model at `doi` = 1km depth.
- 
-![plot_occ2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-poc2model_show_report.PNG)
+With a few steps of the Python shell, we can visualize a 2D resistivity model at `doi` = 1km depth. However, the best approach is to keep all the occam2d model files in a dictionary named `crm_files` located in the directory ` data/occam2d` directory' like:
+```
+crmfiles= dict(data = 'occamDataFile.data', mesh_fn='Occam2DMesh', iter_fn = 'ITER17.iter', model_fn ='Occam2DModel' )
+crmfiles= {key: os.path.join('data/occam2d', file) for f in crm.values()} # join the path to each individual file.
+```
+The model can be visualized  at `1km` depth via  the following script
+``` 
+from pycsamt.viewer.plot import Plot2d 
+Plot2d().plot_occam2dModel(  doi='1km', show_report=True, **crmfiles) 
+```
 
 if the `show_report` param is set to  `True`, the following report will be generated and may use in groundwater exploration.
 
 ![show report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-poc2model_3_report.PNG)
 
-The console script below also gives the same result.
-
-![console scripts](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20plot%20model.PNG)
-
 [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/model_with%20occam2D.png)
+
+## [**_Misfit2D_**](#https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.getMisfit)
+
+To plot the  `misfit` from measured data and the calculated inversion data, bring the _occam response file_ (_*.rep_) and  _Occamlogfile_ (optional _*.logfile_).
+
+```
+from pycsamt.modeling.occam2d import getMisfit 
+ _=getMisfit(logfile=os.path.join('data/occam2d', 'LogFile.logfile'), **crmfiles) # use the response file located in dict `crmfiles`
+
+```
+To see the output, click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/misfit.png).
 
 ## [**_Output models x,y,z files_**](#https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.Iter2Dat)
  
 x, y, z model outputs can be used to plot a 2D resistivity model with _golden software _. The following line of codes describes the creation of the output model file:
 
-![it2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/iter_2d_code.PNG)
+``` 
+from pycsamt.modeling.occam2d import Iter2Dat as i2d 
+i2d(**crmfiles).write_iter2dat_file(doi ='1km', savepath =savepath) 
+```
 
 ![i2d report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/iter_2d_code_resp.PNG)
 
 
-##  [_**Build pseudo-stratigraphy log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill.geo_build_strata_logs)
+##  [_**Build pseudo-stratigraphic log **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
 
-It's possible to generate a new resistivity model from specific values of geological, geophysical, and borehole information obtained on survey area such  **_true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
+It's possible to generate a new resistivity model from specific values of geological, geophysical, and borehole information obtained on survey areas such  **_the true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
 True resistivity values (in Ω.m) and the layer names got from the hydrogeological firm and geological company respectively can be included in 2D inversion results. If layer names are not provided, the software will give a corresponding layer name according to standard electrical rock properties from its inner database. For instance,  data **'river water'(66,70 Ω.m)**, **'fracture zone'(70-180 Ω.m)**, **'Augen gneiss'(180-1235.Ω.m)**, **'altered rock'(1235.-2202 Ω.m)** and  **'granite'(2202.-7000 Ω.m)**  are additional data collected in _some-where_ area. 
 
-To build or to output a new resistivity model file,  a `step_descent` parameter is needed. Indeed, `step_descent` is one of the main parameters to build a _**pseudo-stratigraphy log**_. If not given, `step_descent` will be _**20%**_ of imaging depth.  The `step_descent` value in meter is the depth used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces the model value to be close to input true resistivity values. The `step_descent` set for _some-where_ area is **200.m** and the image depth intended to visualize is _1km_ depth at station _43_. The following line of code gives the reference output below. 
+###  [_**Build pseudo-sequence **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
+ 
+A pseudo-sequence is the sequence logs known as the intermediate process (under the hood) to build the stratigraphic model (NM) from the collected boreholes/wells in addition to the geological data. Indeed, to build or output a new resistivity model file,  a `step_descent` parameter is needed. Indeed, `step_descent` is one of the main parameters to build a _**pseudo-sequence log**_. If not given, `step_descent` will be _**20%**_ of imaging depth.  The `step_descent` value in the meter is the depth used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces the model value to be close to input true resistivity values. The `step_descent` set for _some-where_ area is **200.m** and the image depth intended to visualize is _1km_ depth at station _43_. The following line of code gives the reference output below. 
+``` 
+from pycsamt.viewer.plot import Plot2d 
+INPUT_RESISTIVITIES = [66,70, 180, 1235, 2202, 7000] 
+INPUT_LAYERS = ['river water', 'fracture zone' , 'augen gneiss','altered rock', 'granite']
+STEP_DESCENT = 200.
 
-![pseudolog](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_2.PNG)
-
+Plot2d().plot_Pseudolog( station_id= 'S43', input_resistivities=INPUT_RESISTIVITIES, input_layers =INPUT_LAYERS , step_descent =STEP_DESCENT,
+                            doi ='1km', **crm_files
+                            )
+```
 Have a look at the following outputs report and see [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/pseudo_seq.PNG)
 
 ![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
-The console script below can be used to get the same result. 
+###  [_**Build Geostratigraphic and Error (Misfit G) maps **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
-![plot pseudoconsole](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20plot%20psedosequence.PNG)
+To evaluate the model errors `misfit G` between the new resistivity model or stratigraphy models(NMs) from inversion models/forward model (CRMs), 
+ `misfit_G` argument should be to `True`. Indeed, the `Misfit G` computation is the best way to see whether different layers with their corresponding resistivity values are misclassified or not. With a few steps of codes we can check the process:
+```
+from pycsamt.geodrill.geocore import GeoStratigraphy
+>>> geosObj = GeoStratigraphy(**crmfiles,
+...                      input_resistivities=INPUT_RESISTIVITIES, 
+...                      input_layers=INPUT_LAYERS )
+>>> geosObj.stratigraphyModel(kind='nm', misfit_G =False)           # 'nm':New Model
+```
+click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/geofit.PNG) for reference output. 
+
+
+## Plot the pseudostratigraphic log 
+
+ Once the geostratigraphic model is built, we just need to call the model and extract at each station 
+ its corresponding  pseudostratigraphic log using the script below: 
+```
+>>> from pycsamt.geodrill.geocore import GeoStratigraphy
+>>> station ='S00'      # station to visualize 
+>>> zoom =None          
+>>> GeoStratigraphy.plotPseudostratigraphic(station =station, zoom = zoom )
+ 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~[ PseudoStratigraphic Details: Station = S00 ]~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------------------------------
+|      Rank |            Stratum             |         Thick-range(m)         |     Thickness(m)     |
+------------------------------------------------------------------------------------------------------
+|        1. |         fracture zone          |         0.0 ----- 6.0          |         6.0          |
+|        2. |             gravel             |         6.0 ----- 13.0         |         7.0          |
+|        3. |            granite             |        13.0 ----- 29.0         |         16.0         |
+|        4. |         igneous rocks          |        29.0 ----- 49.0         |         20.0         |
+|        5. |         basement rocks         |        49.0 ----- 249.0        |        200.0         |
+|        6. |         igneous rocks          |       249.0 ----- 289.0        |         40.0         |
+|        7. |            granite             |       289.0 ----- 529.0        |        240.0         |
+|        8. |         igneous rocks          |       529.0 ----- 699.0        |        170.0         |
+|        9. |         basement rocks         |       699.0 ----- 999.0        |        300.0         |
+------------------------------------------------------------------------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ Survey Line: Occam2D files properties ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|model = Occam2DModel     |iter  = ITER17.iter      |mesh  = Occam2DMesh      |data  = OccamDataFile.dat|
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``` 
+click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/pseudostratigraphic_log.PNG) for reference output. 
+
+It's possible to zoom the most interesting part of the log by setting the argument `zoom`, the running 
+script above with `zoom ='25%'` gives the following [ouput](https://github.com/WEgeophysics/pyCSAMT/blob/develop/quick_examples/zoom25.PNG). 
 
 ## [_**Export stratigraphy model files**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
 
