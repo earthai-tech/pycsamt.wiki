@@ -251,7 +251,8 @@ To plot the  `misfit` from measured data and the calculated inversion data, brin
 
 ```
 from pycsamt.modeling.occam2d import getMisfit 
- _=getMisfit(logfile=os.path.join('data/occam2d', 'LogFile.logfile'), **crmfiles) # use the response file located in dict `crmfiles`
+ _=getMisfit(logfile=os.path.join('data/occam2d', 'LogFile.logfile'), 
+                                  **crmfiles) # use the response file located in dict `crmfiles`
 
 ```
 To see the output, click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/misfit.png).
@@ -268,12 +269,12 @@ i2d(**crmfiles).write_iter2dat_file(doi ='1km', savepath =savepath)
 ![i2d report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/iter_2d_code_resp.PNG)
 
 
-##  [_**Build pseudo-stratigraphic log **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
+##  [_**Build pseudo-stratigraphic log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
 
 It's possible to generate a new resistivity model from specific values of geological, geophysical, and borehole information obtained on survey areas such  **_the true resistivity of some layers and rocks_**, _**their electrical properties**_ as well as some _**layer names**_. 
 True resistivity values (in Ω.m) and the layer names got from the hydrogeological firm and geological company respectively can be included in 2D inversion results. If layer names are not provided, the software will give a corresponding layer name according to standard electrical rock properties from its inner database. For instance,  data **'river water'(66,70 Ω.m)**, **'fracture zone'(70-180 Ω.m)**, **'Augen gneiss'(180-1235.Ω.m)**, **'altered rock'(1235.-2202 Ω.m)** and  **'granite'(2202.-7000 Ω.m)**  are additional data collected in _some-where_ area. 
 
-###  [_**Build pseudo-sequence **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
+###  [_**Build pseudo-sequence**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.geo_build_strata_logs)
  
 A pseudo-sequence is the sequence logs known as the intermediate process (under the hood) to build the stratigraphic model (NM) from the collected boreholes/wells in addition to the geological data. Indeed, to build or output a new resistivity model file,  a `step_descent` parameter is needed. Indeed, `step_descent` is one of the main parameters to build a _**pseudo-sequence log**_. If not given, `step_descent` will be _**20%**_ of imaging depth.  The `step_descent` value in the meter is the depth used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces the model value to be close to input true resistivity values. The `step_descent` set for _some-where_ area is **200.m** and the image depth intended to visualize is _1km_ depth at station _43_. The following line of code gives the reference output below. 
 ``` 
@@ -290,7 +291,7 @@ Have a look at the following outputs report and see [***--> ref-out***](https://
 
 ![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
-###  [_**Build Geostratigraphic and Error (Misfit G) maps **_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
+###  [_**Build Geostratigraphic and Error (Misfit G) maps**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
 To evaluate the model errors `misfit G` between the new resistivity model or stratigraphy models(NMs) from inversion models/forward model (CRMs), 
  `misfit_G` argument should be to `True`. Indeed, the `Misfit G` computation is the best way to see whether different layers with their corresponding resistivity values are misclassified or not. With a few steps of codes we can check the process:
@@ -303,27 +304,27 @@ from pycsamt.geodrill.geocore import GeoStratigraphy
 ```
 click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/geofit.PNG) for reference output. 
 
+###  [_**Plot the pseudostratigraphic log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
-## Plot the pseudostratigraphic log 
-
- Once the geostratigraphic model is built, we just need to call the model and extract at each station 
- its corresponding  pseudostratigraphic log using the script below: 
+ Once the geostratigraphic model is built, we just need to call the model and extract at each station its corresponding  pseudostratigraphic log using the script below: 
 ```
->>> from pycsamt.geodrill.geocore import GeoStratigraphy
->>> station ='S00'      # station to visualize 
->>> zoom =None          
->>> GeoStratigraphy.plotPseudostratigraphic(station =station, zoom = zoom )
- 
+from pycsamt.geodrill.geocore import GeoStratigraphy
+station ='S00'      # station to visualize 
+zoom =None          
+GeoStratigraphy.plotPseudostratigraphic(station =station, zoom = zoom )
+``` 
+The execution of the script above generate the output above: 
+``` 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[ PseudoStratigraphic Details: Station = S00 ]~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ------------------------------------------------------------------------------------------------------
 |      Rank |            Stratum             |         Thick-range(m)         |     Thickness(m)     |
 ------------------------------------------------------------------------------------------------------
-|        1. |         fracture zone          |         0.0 ----- 6.0          |         6.0          |
-|        2. |             gravel             |         6.0 ----- 13.0         |         7.0          |
+|        1. |         altered rock           |         0.0 ----- 6.0          |         6.0          |
+|        2. |          augen gneiss          |         6.0 ----- 13.0         |         7.0          |
 |        3. |            granite             |        13.0 ----- 29.0         |         16.0         |
-|        4. |         igneous rocks          |        29.0 ----- 49.0         |         20.0         |
-|        5. |         basement rocks         |        49.0 ----- 249.0        |        200.0         |
-|        6. |         igneous rocks          |       249.0 ----- 289.0        |         40.0         |
+|        4. |         fracture zone          |        29.0 ----- 49.0         |         20.0         |
+|        5. |         igneous rocks          |        49.0 ----- 249.0        |        200.0         |
+|        6. |         altered rock           |       249.0 ----- 289.0        |         40.0         |
 |        7. |            granite             |       289.0 ----- 529.0        |        240.0         |
 |        8. |         igneous rocks          |       529.0 ----- 699.0        |        170.0         |
 |        9. |         basement rocks         |       699.0 ----- 999.0        |        300.0         |
@@ -336,61 +337,92 @@ click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/pseud
 
 It's possible to zoom the most interesting part of the log by setting the argument `zoom`, the running 
 script above with `zoom ='25%'` gives the following [ouput](https://github.com/WEgeophysics/pyCSAMT/blob/develop/quick_examples/zoom25.PNG). 
+The following command line does the same task ``` $ pseudostratigraphic --station=S10 --zoom=25% ```
 
 ## [_**Export stratigraphy model files**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
 
-To build a stratigraphy map or to compare the OCCAM2D inversion model with the new 2D resistivity model including true resistivities values, you can export the new resistivity model to [GoldenSoftware](https://www.goldensoftware.com/products/surfer) and/or [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf). If elevation exists, elevation can be added to the `elevation` parameter.
+To visualize the new resistivity model (geostratigraphic map) to external software, one can export the geostratigraphic map to [GoldenSoftware](https://www.goldensoftware.com/products/surfer) and/or [OasisMontaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf) for instance. If elevation exists, elevation can be added to the `elevation` parameter.
 
 The script below is used to export the stratigraphy model to [Goldern software(surfer)](https://www.goldensoftware.com/products/surfer).
-
-![export2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2gf.PNG)
+```
+from pycsamt.geodrill.geocore import Geodrill 
+geo_obj = Geodrill(  input_resistivities=INPUT_RESISTIVITIES, 
+                 input_layers =INPUT_LAYERS ,
+                 step_descent =STEP_DESCENT,
+                 doi =DOI, 
+                 **crmfiles,
+geob_obj.to_golden_software(filename ='some-where', 
+                            elevation =elevation,  
+                            to_negative_depth=True) 
+```
 ![](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2gf_output.PNG)
 
 * To export to [Oasis monaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf), it is necessary to add station profile UTM coordinates (Easting and Northing) or set the station profile file (_*.stn_) of the survey line. New model resistivity in Ω.m values, including the values of true resistivities collected, is outputted in log10 values by setting `to_log10` param to _True_:
 
-![export2oas](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2oas.PNG)
+```
+geo_obj.to_oasis_montaj(profile_fn ='data/avg/K1.stn',  # useful to add station location coordinates
+                        to_negative_depth=True, to_log10=True, savepath =savepath)
+```
 ![export2oasoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2oas_outp.PNG)
 
-![consolescripts2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20export%20to%20golden%20sof.PNG)
-![consolescripts write to occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20write%20occam2d%20oas.PNG)
 
-# **_[Build Borehole or well data and/or geochemistry sample](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geosurface)_**
+# **_[Build Borehole or well data and/or geochemistry sample](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.Geosurface)_**
  
 To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manual stratigraphy log step by step by inputting the value of top and bottom values of each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and provided a log parser in **_*.csv_** format. An example of parser **_*.csv file_** (_nbleDH.csv_ for illustration) is located in ` data/drill_example_files`  directory. In addition, the jocker `*` is used to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_, and _azimuth_. The following lines of codes give the expected results: 
 
-![build_drill](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/build_drill_code2%2Bouput.PNG)
-
+```
+from pycsamt.geodrill.geocore import Drill
+Drill (well_filename= 'data/drill_example-files/nbleH.csv', 
+                   auto= True). writeDHData(data2write='*', savepath  = savepath )
+```
+![export2oasoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/build_drill_code2+ouput.PNG)
 
 # **_[Update and upgrade the geodatabase](#https://pycsamt.readthedocs.io/en/latest/geodb.html#package-geodatabase)_**
 
 Adding more geological information is an important way to accurate the “pseudo-stratigraphy log construction as well as the model generation. _**Update**_ and **_upgrade_** the geodatabase is sensitive. For this reason, the main script ` update-and-upgrade-geodatabase.py`  is not part of `scripts/` directory and is located  in ` /pycsamt/geodrill/geoDB/ ` folder. This is an example to update and upgrade _**'massive sulphide'**_ as a new geological formation into the database. We presume that _**massive sulfide**_ does not exist in the software database. Follow the steps below to succeed in updating or upgrading the database.
 
 *  We firstly set _massive sulphide_ informations into an ‘updrade_geo_dict’ dictionary:
- 
-![massice dict](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/masive%20dict.PNG)
-
+```
+upgrade_geo_dict = {
+                    'name': 'massive sulphide', 
+                    'pattern': 258., 
+                    'pat_size':1.5, 
+                    'pat_density':.23, 
+                    'pat_thickness': 2.,
+                    'electrical_props':[1e5 , 1e3] , 
+                    'hatch': '+.//.O.o', 
+                    'colorMPL': (1., .25, 0.), 
+                    }
+```
 **[Note](#Note)**: Some columns are database properties like `rgb`, `FGDC` (Digital cartographic Standard for Geological Map Symbolization), `code`, `label`.  Values are systematically rejected if given, the properties are automatically set if the name of the new structure is provided. 
 
-![upgrademass](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/upgrade_mas.PNG)
+```
+from pycsamt.geodrill.geodatabase import GeoDataBase 
+geodatabase_obj= GeoDataBase._add_geo_structure( **upgrade_geo_dict )
+```
 
 The warning below is shown when the new input structure already exists in the geodatabase, therefore the best practice is to check whether the structure and its properties are already set in the database before any updating or upgrading.  
-
 ![massive report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/warning%20if%20massive%20sufide%20exist.PNG)
 
 The method to ascertain the existence of new structure is `_reminder_geo_recorder_`  from `.sql_recorder.GeoDataBase` module. For instance `.reminder_gfeo_recorder('massive sulphide) ` yields the following information: 
+```
+GeoDataBase()._reminder_geo_recorder('massive sulphide')
+```
+![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/request%20successufully%20executed.PNG)
 
-![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/request%20successuffulu%20executed.PNG)
-
-*  Because the structure exists then let try to change for the same structure the old  **electrical property**  by new resistivity range **[1e0, 1e-2]**. 
+*  Because the structure exists then let's try to change for the same structure the old  **electrical property**  by new resistivity range **[1e0, 1e-2]**. 
 through the following script and  to see what's happened : 
 
-![update](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/udate%20successed.PNG)
+```
+update_geo_dict = {'name': name_geo,'electrical_props':electrical_props}
+GeoDataBase()._update_geo_structure(**update_geo_dict)
+```
+![update](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/update%20successed.PNG)
 
 It's clearly visible above that the old  `electrical_props = 0.` of _massive sulfide_ is well replaced by tuple value ` electrical_props=(0.01, 1.0)`.
   
 # _**Conclusions**_
 
-We just give an overview of how pyCSAMT works, however many other functionalities can be found by scrolling the whole package such as **_straighten out coordinates, write edi-log, write avg2j (A.G Jones) files, plot RMS, plot topography azimuth, plot resistivity, and phases, plot forward response and residual, etc.._**. 
-Have fun!
+We just give an overview of how pyCSAMT works, however many other functionalities can be found by scrolling the whole package such as **_straighten out coordinates, write edit-log, write avg2j (A.G Jones) files, plot RMS, plot topography azimuth, plot resistivity, and phases, plot forward response and residual, etc.._**. 
 
 
