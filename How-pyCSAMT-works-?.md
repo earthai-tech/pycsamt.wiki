@@ -320,10 +320,10 @@ To evaluate the model errors `misfit G` between the new resistivity model or str
  `misfit_G` argument should be to `True`. Indeed, the `Misfit G` computation is the best way to see whether different layers with their corresponding resistivity values are misclassified or not. With a few steps of codes we can check the process:
 ```
 from pycsamt.geodrill.geocore import GeoStratigraphy
->>> geosObj = GeoStratigraphy(**crmfiles,
-...                      input_resistivities=INPUT_RESISTIVITIES, 
-...                      input_layers=INPUT_LAYERS )
->>> geosObj.stratigraphyModel(kind='nm', misfit_G =False)           # 'nm':New Model
+geosObj = GeoStratigraphy(**crmfiles,
+                      input_resistivities=INPUT_RESISTIVITIES, 
+                      input_layers=INPUT_LAYERS )
+geosObj.stratigraphyModel(kind='nm', misfit_G =False)           # 'nm':New Model
 ```
 click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/geofit.PNG) for reference output. 
 
