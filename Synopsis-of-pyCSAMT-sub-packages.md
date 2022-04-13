@@ -23,4 +23,4 @@ allows for more detailed inspections of phase tensor (Caldwell et al., 1953) as 
 considers geological data obtained from the field and integrates information into its own SQL database. geoDB considers different geological layer names, layers station locations, and different 2D inversions results with their corresponding parameters.
 
 
-![package orginization](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/package_organization.PNG)
+![package organization](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/package_organization.PNG)
