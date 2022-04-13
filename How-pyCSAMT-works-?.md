@@ -54,7 +54,7 @@ We assume CSAMT raw data were collected from Zonge International Engineering wit
 ##  [_**Quick analysis of E-H magnitudes with errors propagation**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.plot_curves) 
 
 Before converting raw data in ****.avg*** format, let do a **quick analysis of E-H-magnitudes with errors propagation** to see see how raw data, as well as error propagations, are arranged. For this example, we intend to visualize information of line K1 at sites number 1, number 10, and number 20 which mean station id S00, S09, and S19 respectively. Running the following script gives an expected result: 
-````
+```
 from pycsamt.viewer.plot import Plot1d 
 plot1d().plot_curves(fn = 'data/avg/K1.avg' , selected_stations=[1, 10, 20])
 ```
