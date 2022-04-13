@@ -160,7 +160,9 @@ Processing().correct_edi(data_fn = 'data/edi',
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputEDIFiltered_TMA)
 
 It's possible to use a console script command via 
-```$ correctedi data/edi -ft ama -f 8192 -dl 50 --nskin 7 -dl --savepath=savepath``` 
+```
+$ correctedi data/edi -ft ama -f 8192 -dl 50 --nskin 7 -dl --savepath=savepath
+``` 
 
 ![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
 
