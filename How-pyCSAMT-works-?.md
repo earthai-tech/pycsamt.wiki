@@ -55,14 +55,14 @@ We assume CSAMT raw data were collected from Zonge International Engineering wit
 
 Before converting raw data in ****.avg*** format, let do a **quick analysis of E-H-magnitudes with errors propagation** to see see how raw data, as well as error propagations, are arranged. For this example, we intend to visualize information of line K1 at sites number 1, number 10, and number 20 which mean station id S00, S09, and S19 respectively. Running the following script gives an expected result: 
 
-![k1.qac](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_qac.PNG)
+![k1.qac](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_qac.PNG)
 
 
-[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/line01-qa.png)
+[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/line01-qa.png)
 
 * If the raw file (**_*.avg_**) file is **F2** (type2) which means the file is partially preprocessed on the field with Zonge ASTATIC software, rebuilding the plainly **_*.avg_** file (K1.AVG-type 1) including different error propagations before converting to SEG _*edi_ format, is useful. This is possible through the process below:
 
-![k1a2to1](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_a2to1.PNG)
+![k1a2to1](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_a2to1.PNG)
 
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/data/avg/K2_2_to_1.avg)
 
@@ -72,7 +72,7 @@ Before converting raw data in ****.avg*** format, let do a **quick analysis of E
 
  To convert raw _*.avg_ file to SEG _*.edi_ file, it’s possible to apply filters by adding the name of the available filter (e.g. _‘tma’_ , _‘ama_’ or _‘flma’_ filter) through the argument `apply filter`. In addition, the program could detect which kind of data is provided either **MT** or **EMAP** data. The example below is to write plainly _K1.AVG_ file with its station profile _ K1.stn_ to **EMAP** _*.edi_ format without apply any filter. 
  
-![avg2edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/ki2edi.PNG)
+![avg2edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/ki2edi.PNG)
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputAVG2EDI_)
 
@@ -86,27 +86,27 @@ Visualize a penetration depth (1D or 2D) is one of the useful parts of imaging a
 
 From the penetration 1D plot, different frequencies can be visualized on the same graphical. If the input frequency is not in the survey frequency range, it will be interpolated. We randomly selected three frequencies ( 1024Hz, 4096 Hz, and 8000 Hz) for this exercise to visualize penetration 1D at approximating _**1km**_ depth.
 
-![k1.p1d](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_p1d.PNG)
-![k1.p1d_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_p1d_resp.PNG)
+![k1.p1d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p1d.PNG)
+![k1.p1d_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p1d_resp.PNG)
 
- [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1_p1d.png)
+ [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/k1_p1d.png)
 
 ## [_**Penetration 2D**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.penetration2D)
 
 It’s also easier to plot penetration 2D by specifying the value of imaging depth using `doi` parameter (depth of investigation). For instance, to expect to get more representative frequencies at **1km** depth for imaging, it is better to set the `doi` param to **2km** around 2 times the image depth. 
 
-![k2.pdepth](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_p2d.PNG)
+![k2.pdepth](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p2d.PNG)
 
- [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1_p2d.PNG)
+ [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/k1_p2d.PNG)
 
 # [_**Pseudo-cross-section of resistivity and phase**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot2d.pseudocrossResPhase)
  
 Another important part of CSAMT data analysis is the pseudo-cross-section of resistivities which reveals information about the structure of the different depths (_Caldwell et al., 2004; Krieger and Peacock, 2014_). The visualization of pseudo-section plot is possible through the following line of code: 
 `delineate_phase` param in degree and `delineate_resistivity` in ohm-meters are optional parameters. 
 
-![pseudo](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1-psedo.PNG)
+![pseudo](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-psedo.PNG)
  
-  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png)
+  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/K1_pseudo_raw.png)
 
 ## [_**Plot static correction and correct  _*.edi_ file by applying filters**_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
  
@@ -116,31 +116,31 @@ The reference frequency one main parameter and is the frequency at clean data. H
 
 It is easy to plot static correction using the _**reference frequency**_ by setting the `number_of_points` param for `tma|flma` filters and the `number_of_skin_depth` param for `ama` filter.  To have control of expected results, it’s better to provide dipole length value by setting `dipole_length` param in _meter_. If not provided, dipole length will compute automatically. To also plot the three filters on the same graphical, use the joker `*`. For instance: 
  
-![plot_static_corr](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_pstatcor.PNG)
+![plot_static_corr](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_pstatcor.PNG)
 
-  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/stacor_amatmaflma.png)
+  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/stacor_amatmaflma.png)
 
 As you can see below the **_reference frequency_** is automatically computed.
 
-![k1_pstatcor_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_pstatcor_resp.PNG)
+![k1_pstatcor_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_pstatcor_resp.PNG)
 
 ##  [**_Output corrected edi-files_**](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)
 
 To apply filters to correct  _***.edi**_ files, and to have control of output files, use module `pycsamt.ff.processing.corr.shifting.write_corrected_edi` member of processing `.processing.corr` module  to have full of functionality. For example, let write corrected **_*.edi_** files by applying the `ama` filter at 7 skin depths with a reference frequency equal to 8192. Hz. 
 
-![corrected_edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1_corrected_edi.PNG)
+![corrected_edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_corrected_edi.PNG)
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputEDIFiltered_TMA)
 
 It's possible to use a console script command via: 
 
-![c2_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console%20script%203.PNG)
+![c2_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console%20script%203.PNG)
  or 
-![corredi_command](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console%20script%202.PNG) 
+![corredi_command](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console%20script%202.PNG) 
 
 then enter the input parameters as response of console queries: 
 
-![input argument](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console.PNG)
+![input argument](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console.PNG)
 
 
 ![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
@@ -151,7 +151,7 @@ It's also possible to correct **_*.edi _** data by applying differents filters a
 * [**_--> ref-out-tma_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-tma.png)
 * [**_-->ref-out-flma_**](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/k1-flma.png) 
 
-and you could possibly compare the results above with a 2D unclean map here [_**-->ref-out**_](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/K1_pseudo_raw.png). 
+and you could possibly compare the results above with a 2D unclean map here [_**-->ref-out**_](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/K1_pseudo_raw.png). 
 
 # [_**Modeling with occam2D**_](https://pycsamt.readthedocs.io/en/latest/modeling.html#package-modeling)
 
@@ -159,11 +159,11 @@ and you could possibly compare the results above with a 2D unclean map here [_**
 
 For the remainder, pyCSAMT can straightforwardly call [MTpy](https://github.com/MTgeophysics/mtpy) toolbox to build _occam2d inputfiles_ from SEG _*.edi_ files for inversion. If [MTpy](https://github.com/MTgeophysics/mtpy) is not installed yet,  it's feasible to forthright  run `pycsamt.modeling.occam2d.occam2d_write.buildingInputfiles` to get  `mtpy`  automatically installed. However to avoid conflict of packages, it's better to set a new virtual environment when using a modeling package ([see installation guide](https://github.com/WEgeophysics/pyCSAMT/wiki/pyCSAMT-installation-guide-for-Windows--and-Linux_). Furthermore, occam2d input files (_Occam2DMesh_, _Occam2DModel_, _Startup'_,_'OccamDataFile.dat'_)  can build by entering input parameters in a console script.
 
-![ocminpu](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/create%20occam%20input%20from%20console.PNG)
+![ocminpu](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/create%20occam%20input%20from%20console.PNG)
 
 For demonstration, we specified all parameter values to have control of what we expect to get. However, for the CSAMT survey, some parameters are defaults and optional.
  
-![build occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/build_occam.PNG)
+![build occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/build_occam.PNG)
 
 
 ![occaminpu_output](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/following%20output%20ocam%20inputfiles.PNG)
@@ -173,25 +173,25 @@ For demonstration, we specified all parameter values to have control of what we 
 
 With few steps of the Python shell, we can visualize a 2D resistivity model at `doi` = 1km depth.
  
-![plot_occ2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1-poc2model_show_report.PNG)
+![plot_occ2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-poc2model_show_report.PNG)
 
 if the `show_report` param is set to  `True`, the following report will be generated and may use in groundwater exploration.
 
-![show report](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/k1-poc2model_3_report.PNG)
+![show report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-poc2model_3_report.PNG)
 
 The console script below also gives the same result.
 
-![console scripts](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20plot%20model.PNG)
+![console scripts](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20plot%20model.PNG)
 
-[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/model_with%20occam2D.png)
+[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/model_with%20occam2D.png)
 
 ## [**_Output models x,y,z files_**](#https://pycsamt.readthedocs.io/en/latest/modeling.html#pycsamt.modeling.occam2d.Iter2Dat)
  
 x, y, z model outputs can be used to plot a 2D resistivity model with _golden software _. The following line of codes describes the creation of the output model file:
 
-![it2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/iter_2d_code.PNG)
+![it2d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/iter_2d_code.PNG)
 
-![i2d report](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/iter_2d_code_resp.PNG)
+![i2d report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/iter_2d_code_resp.PNG)
 
 
 ##  [_**Build pseudo-stratigraphy log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill.geo_build_strata_logs)
@@ -201,15 +201,15 @@ True resistivity values (in Ω.m) and the layer names got from the hydrogeologi
 
 To build or to output a new resistivity model file,  a `step_descent` parameter is needed. Indeed, `step_descent` is one of the main parameters to build a _**pseudo-stratigraphy log**_. If not given, `step_descent` will be _**20%**_ of imaging depth.  The `step_descent` value in meter is the depth used to divide the input OCCAM2D resistivity model into different resistivities block models.  At this level, the program breaks and forces the model value to be close to input true resistivity values. The `step_descent` set for _some-where_ area is **200.m** and the image depth intended to visualize is _1km_ depth at station _43_. The following line of code gives the reference output below. 
 
-![pseudolog](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/plot_pseudo-log_2.PNG)
+![pseudolog](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_2.PNG)
 
 Have a look at the following outputs report and see [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/pseudo_seq.PNG)
 
-![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
+![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
 The console script below can be used to get the same result. 
 
-![plot pseudoconsole](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20plot%20psedosequence.PNG)
+![plot pseudoconsole](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20plot%20psedosequence.PNG)
 
 ## [_**Export stratigraphy model files**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
 
@@ -217,22 +217,22 @@ To build a stratigraphy map or to compare the OCCAM2D inversion model with the n
 
 The script below is used to export the stratigraphy model to [Goldern software(surfer)](https://www.goldensoftware.com/products/surfer).
 
-![export2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/export2gf.PNG)
-![](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/export2gf_output.PNG)
+![export2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2gf.PNG)
+![](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2gf_output.PNG)
 
 * To export to [Oasis monaj](http://updates.geosoft.com/downloads/files/how-to-guides/Oasis_montaj_Gridding.pdf), it is necessary to add station profile UTM coordinates (Easting and Northing) or set the station profile file (_*.stn_) of the survey line. New model resistivity in Ω.m values, including the values of true resistivities collected, is outputted in log10 values by setting `to_log10` param to _True_:
 
-![export2oas](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/export2oas.PNG)
-![export2oasoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/export2oas_outp.PNG)
+![export2oas](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2oas.PNG)
+![export2oasoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/export2oas_outp.PNG)
 
-![consolescripts2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20export%20to%20golden%20sof.PNG)
+![consolescripts2gf](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console_script%20export%20to%20golden%20sof.PNG)
 ![consolescripts write to occam](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/console_script%20write%20occam2d%20oas.PNG)
 
 # **_[Build Borehole or well data and/or geochemistry sample](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geosurface)_**
  
 To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manual stratigraphy log step by step by inputting the value of top and bottom values of each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and provided a log parser in **_*.csv_** format. An example of parser **_*.csv file_** (_nbleDH.csv_ for illustration) is located in ` data/drill_example_files`  directory. In addition, the jocker `*` is used to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_, and _azimuth_. The following lines of codes give the expected results: 
 
-![build_drill](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/build_drill_code2%2Bouput.PNG)
+![build_drill](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/build_drill_code2%2Bouput.PNG)
 
 
 # **_[Update and upgrade the geodatabase](#https://pycsamt.readthedocs.io/en/latest/geodb.html#package-geodatabase)_**
@@ -241,24 +241,24 @@ Adding more geological information is an important way to accurate the “pseudo
 
 *  We firstly set _massive sulphide_ informations into an ‘updrade_geo_dict’ dictionary:
  
-![massice dict](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/masive%20dict.PNG)
+![massice dict](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/masive%20dict.PNG)
 
 **[Note](#Note)**: Some columns are database properties like `rgb`, `FGDC` (Digital cartographic Standard for Geological Map Symbolization), `code`, `label`.  Values are systematically rejected if given, the properties are automatically set if the name of the new structure is provided. 
 
-![upgrademass](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/upgrade_mas.PNG)
+![upgrademass](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/upgrade_mas.PNG)
 
 The warning below is shown when the new input structure already exists in the geodatabase, therefore the best practice is to check whether the structure and its properties are already set in the database before any updating or upgrading.  
 
-![massive report](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/warning%20if%20massive%20sufide%20exist.PNG)
+![massive report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/warning%20if%20massive%20sufide%20exist.PNG)
 
 The method to ascertain the existence of new structure is `_reminder_geo_recorder_`  from `.sql_recorder.GeoDataBase` module. For instance `.reminder_gfeo_recorder('massive sulphide) ` yields the following information: 
 
-![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/request%20successuffulu%20executed.PNG)
+![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/request%20successuffulu%20executed.PNG)
 
 *  Because the structure exists then let try to change for the same structure the old  **electrical property**  by new resistivity range **[1e0, 1e-2]**. 
 through the following script and  to see what's happened : 
 
-![update](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/udate%20successed.PNG)
+![update](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/udate%20successed.PNG)
 
 It's clearly visible above that the old  `electrical_props = 0.` of _massive sulfide_ is well replaced by tuple value ` electrical_props=(0.01, 1.0)`.
   
