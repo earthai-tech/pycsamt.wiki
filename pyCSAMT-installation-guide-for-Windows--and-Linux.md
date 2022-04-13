@@ -1,6 +1,6 @@
 # Installation (10-04-2021)
  
-## on Windows 10. 
+## on Windows 10 
 
 This guide explains how to install pyCSAMT on a Windows 10 system using Anaconda GUI and Anaconda Prompt.
 * Can find Anaconda Python 3.7 from https://www.anaconda.com/distribution/ and install it. 
