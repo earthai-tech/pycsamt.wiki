@@ -37,9 +37,9 @@
 
   * 6.4.1. [Build Pseudo-sequence](#build-pseudo-sequence) 
 
-  * 6.4.2. [Build Geostratigraphic and Error maps](#build-geostratigraphic-and-error-maps) 
+  * 6.4.2. [Build Geostratigraphic and MisfitG maps](#build-geostratigraphic-and-misfitg-maps) 
 
-  * 6.4.3. [Plot pseudostratigraphic log](#plot-pseudostratigraphic-log) 
+  * 6.4.3. [Plot the pseudostratigraphic log](#plot-the-pseudostratigraphic-log) 
 
 * 6.5. [Export stratigraphy model files](#export-stratigraphy-model-files)
 
@@ -301,7 +301,7 @@ Have a look at the following outputs report and see [***--> ref-out***](https://
 
 ![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
-###  [_**Build Geostratigraphy and Error (Misfit G) maps**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
+###  [_**Build Geostratigraphy and MisfitG maps**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
 To evaluate the model errors `misfit G` between the new resistivity model or stratigraphy models(NMs) from inversion models/forward model (CRMs), 
  `misfit_G` argument should be to `True`. Indeed, the `Misfit G` computation is the best way to see whether different layers with their corresponding resistivity values are misclassified or not. With a few steps of codes we can check the process:
