@@ -349,7 +349,7 @@ $ nm -c somewhere_infos.json --show
  ```
  or to visualize the `Misfit G` map 
 ```
-$ nm -c pycsamt/metadata/somewhere_infos.yml --show --misfit 
+$ nm -c somewhere_infos.yml --show --misfit 
 ```
 
 ###  [_**Plot the pseudostratigraphic log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
