@@ -35,11 +35,11 @@
 
 * 6.4. [Build pseudo-stratigraphy log](#build-pseudo-stratigraphy-log)
 
-* 6.4.1. [Build Pseudo-sequence](#build-pseudo-sequence) 
+  * 6.4.1. [Build Pseudo-sequence](#build-pseudo-sequence) 
 
-* 6.4.2. [Build Geostratigraphic and Error maps](#build-geostratigraphic-and-error-maps) 
+  * 6.4.2. [Build Geostratigraphic and Error maps](#build-geostratigraphic-and-error-maps) 
 
-* 6.4.3. [Plot pseudostratigraphic log](#plot-pseudostratigraphic-log) 
+  * 6.4.3. [Plot pseudostratigraphic log](#plot-pseudostratigraphic-log) 
 
 * 6.5. [Export stratigraphy model files](#export-stratigraphy-model-files)
 
