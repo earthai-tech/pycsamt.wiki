@@ -37,7 +37,7 @@ Creating a new environment with Anaconda GUI following steps below.
 * In the left sidebar, select **Environments**, then at the bottom of the window select **Create**
 * Give your new environment a suitable name and select Python 3.7 as the package, then press the green Create button to confirm:
 
-![IstallationGUI](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui.PNG)
+![IstallationGUI](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/installation_img/anacondagui.PNG)
 
 If you want to install `mtpy` manually as additional dependency, follow the following step below  or click on the link to [MTpy installation guide](#https://github.com/MTgeophysics/mtpy/wiki/MTPy-installation-guide-for-Windows-10-and-Ubuntu-18.04) to see full of MTpy installation: 
 
@@ -47,11 +47,11 @@ If you want to install `mtpy` manually as additional dependency, follow the foll
 *  click **Apply**
 Repeat the process for the following additional packages: `geopandas`, `netcdf4` and `pyyaml`. 
 
-![IstallationGUI2](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/anacondagui2.PNG)
+![IstallationGUI2](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/installation_img/anacondagui2.PNG)
 
 it's possible to run `pycsamt `in Anaconda Navigator from within the new environment created. The example below shows the effectiveness to run `pycsamt` on **Spyder** through Anaconda Navigator but it's also effective to run with **PyCharm**, etc. 
 
-![IstallationGUI3](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/installation_img/spydergui.PNG)
+![IstallationGUI3](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/installation_img/spydergui.PNG)
 
 ## On Linux (Ubuntu 18.04) 
 
@@ -80,10 +80,11 @@ When using PyPI release, an additional step is required (thin now, you may skip 
 * Run the command `pip install .`
 * This command installs the `pycsamt` code as a package in your created Python environment. 
 
-## About PyPi Installation
+## About PyPI Installation
 
 A [PyPi release](https://pypi.org/project/pycsamt/) of pyCSAMT is also available  and can be installed using:
 
 * `pip install pycsamt`
+* `pip install --user pycsamt` (for Window user)
 
 However, it is recommended to install from the repository to get the latest development code. 
