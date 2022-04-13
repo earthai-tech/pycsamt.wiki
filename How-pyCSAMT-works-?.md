@@ -21,15 +21,25 @@
 
 * 5.2. [Output corrected edi-files](#output-corrected-edi-files)
 
+* 5.3. [Plot fitting curves](#plot-fitting-curves)
+
 ### 6. [Modeling with occam2D](#modeling-with-occam2d)
 
 * 6.1. [Build OccamD inputfiles](#build-occamd-inputfiles)
 
 * 6.2. [Plot occam2D model](#plot-occamd-model)
 
+* 6.3.  [Misfit2D](#misfit2d)
+
 * 6.3. [Output models x,y,z files](#output-models-xyz-files)
 
 * 6.4. [Build pseudo-stratigraphy log](#build-pseudo-stratigraphy-log)
+
+* 6.4.1. [Build Pseudo-sequence](#build-pseudo-sequence) 
+
+* 6.4.2. [Build Geostratigraphic and Error maps](#build-geostratigraphic-and-error-maps) 
+
+* 6.4.3. [Plot pseudostratigraphic log](#plot-pseudostratigraphic-log) 
 
 * 6.5. [Export stratigraphy model files](#export-stratigraphy-model-files)
 
@@ -291,7 +301,7 @@ Have a look at the following outputs report and see [***--> ref-out***](https://
 
 ![pseudlogoutput](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/plot_pseudo-log_3_ouput.PNG)
 
-###  [_**Build Geostratigraphic and Error (Misfit G) maps**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
+###  [_**Build Geostratigraphy and Error (Misfit G) maps**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
 To evaluate the model errors `misfit G` between the new resistivity model or stratigraphy models(NMs) from inversion models/forward model (CRMs), 
  `misfit_G` argument should be to `True`. Indeed, the `Misfit G` computation is the best way to see whether different layers with their corresponding resistivity values are misclassified or not. With a few steps of codes we can check the process:
@@ -304,6 +314,39 @@ from pycsamt.geodrill.geocore import GeoStratigraphy
 ```
 click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/geofit.PNG) for reference output. 
 
+Another practical way to build the stratigraphic map is to gather all the input information into a single `*.json` or `*.yml` file like : 
+```
+# somewhere_info.json
+{
+  "input_layers": [
+    "river water",
+    "fracture zone",
+    "MWG",
+    "LWG",
+    "granite",
+    "igneous rocks",
+    "basement rocks"
+  ],
+  "input_resistivities": [
+    10,
+    66,
+    70,
+    100,
+    1000,
+    3000
+  ],
+  "data_fn": "data/occam2D\\OccamDataFile.dat",
+  "iter_fn": "data/occam2D\\ITER17.iter",
+  "mesh_fn": "data/occam2D\\Occam2DMesh",
+  "model_fn": "data/occam2D\\Occam2DModel",
+  "ptol": 0.1,
+  "beta": 5,
+  "n_epochs": 100,
+  "build": true
+```
+then use the command line to build the model like  ```$ nm -c somewhere_infos.json --show ```
+ or to visualize `Misfit G` map ```$ `nm -c pycsamt/metadata/somewhere_infos.yml --show --misfit ```
+
 ###  [_**Plot the pseudostratigraphic log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
  Once the geostratigraphic model is built, we just need to call the model and extract at each station its corresponding  pseudostratigraphic log using the script below: 
@@ -313,7 +356,7 @@ station ='S00'      # station to visualize
 zoom =None          
 GeoStratigraphy.plotPseudostratigraphic(station =station, zoom = zoom )
 ``` 
-The execution of the script above generate the output above: 
+The execution of the script above generates the output above: 
 ``` 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[ PseudoStratigraphic Details: Station = S00 ]~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ------------------------------------------------------------------------------------------------------
