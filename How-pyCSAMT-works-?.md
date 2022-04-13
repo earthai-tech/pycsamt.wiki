@@ -49,7 +49,20 @@
 
 ### 8. [Conclusions](#conclusions)
 
+## Units used    
 
+* Frequency : [F] in Hz 
+* Skin depth (sigma):  sigma  = 503 *sqrt([Rho]/[F]) in meters(m). 
+* Apparent resistivy(Rho) : in Ω.m 
+* E-field magnitude : [E]=  microvolt/meter (muv/m)
+* H-field magnitude : [H] =  gamma /amp 
+* Impedance Tensor [Z] in 2*2 matrices : [Z] = [E]/[H]:  km/s
+* Angle : Theta in degrees clockwise 
+* Location coordinates ( X =N-S , Y = E-W) in m. 
+* Coordinates in (UTM- Easting, Northing ) m. 
+* Geomagnetic North : 0 degree azimuth 
+* Step descent in m.
+* Input true resistivities in Ω.m 
 
 # _**Introduction**_
 
