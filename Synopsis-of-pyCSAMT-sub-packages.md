@@ -14,13 +14,13 @@ allows for more detailed inspections of phase tensor (Caldwell et al., 1953) as 
   bears scripts and modules, which provide general tips and specific functionalities.
 
 ## Modeling  
- reads write model output files and keep resistivities data of each station as a  function of depth and deals directly with the geoCore sub-package. 
+ reads write model output files and keep resistivities data of each station as a  function of depth and deals directly with the Geocore sub-package. 
 	
-## geoCore
- mainly deals with geological formations (nature of rocks and their electrical properties). geo core is intended to rebuild and plot drilling data obtained from the investigation area  and is also used to build a borehole
+## Geocore
+ mainly deals with geological formations (nature of rocks and their electrical properties). Geocore is intended to rebuild a stratigraphic model (NM) named a geostratigraphic model (including the real borehole/well and geological data)  collected on the survey area. The NM is therefore used to retrieve under each station the predicted log (pseudostratigraphic log) before the drilling operations. It also plots the drilling data obtained from the investigation area.
  
-## geoDB or geodatabase  
+## Geodatabase  
 considers geological data obtained from the field and integrates information into its own SQL database. geoDB considers different geological layer names, layers station locations, and different 2D inversions results with their corresponding parameters.
 
 
-![package orginization](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/package_orgization.PNG)
+![package orginization](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/package_organization.PNG)
