@@ -290,7 +290,7 @@ A pseudo-sequence is the sequence logs known as the intermediate process (under 
 ``` 
 from pycsamt.viewer.plot import Plot2d 
 INPUT_RESISTIVITIES = [66,70, 180, 1235, 2202, 7000] 
-INPUT_LAYERS = ['river water', 'fracture zone' , 'augen gneiss','altered rock', 'granite']
+INPUT_LAYERS = ['river water', 'fracture zone' , 'augen gneiss','altered rock', 'granite', 'igneous rocks']
 STEP_DESCENT = 200.
 
 Plot2d().plot_Pseudolog( station_id= 'S43', input_resistivities=INPUT_RESISTIVITIES, input_layers =INPUT_LAYERS , step_descent =STEP_DESCENT,
@@ -314,26 +314,25 @@ from pycsamt.geodrill.geocore import GeoStratigraphy
 ```
 click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/geofit.PNG) for reference output. 
 
-Another practical way to build the stratigraphic map is to gather all the input information into a single `*.json` or `*.yml` file like : 
+Another practical way to build the stratigraphic map is to gather all the input informations into a single `*.json` or `*.yml` file like : 
 ```
 # somewhere_info.json
 {
   "input_layers": [
     "river water",
     "fracture zone",
-    "MWG",
-    "LWG",
+    "augen gneiss",
+    "altered rock",
     "granite",
     "igneous rocks",
-    "basement rocks"
   ],
   "input_resistivities": [
-    10,
     66,
     70,
-    100,
-    1000,
-    3000
+    180,
+    1235,
+    2202,
+    7000,
   ],
   "data_fn": "data/occam2D\\OccamDataFile.dat",
   "iter_fn": "data/occam2D\\ITER17.iter",
@@ -344,8 +343,14 @@ Another practical way to build the stratigraphic map is to gather all the input 
   "n_epochs": 100,
   "build": true
 ```
-then use the command line to build the model like  ```$ nm -c somewhere_infos.json --show ```
- or to visualize `Misfit G` map ```$ `nm -c pycsamt/metadata/somewhere_infos.yml --show --misfit ```
+Then, use the command line to build the model like :
+ ```
+$ nm -c somewhere_infos.json --show
+ ```
+ or to visualize the `Misfit G` map 
+```
+$ nm -c pycsamt/metadata/somewhere_infos.yml --show --misfit 
+```
 
 ###  [_**Plot the pseudostratigraphic log**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.GeoStratigraphy)
 
@@ -380,7 +385,10 @@ click [here](https://github.com/WEgeophysics/pyCSAMT/blob/develop/examples/pseud
 
 It's possible to zoom the most interesting part of the log by setting the argument `zoom`, the running 
 script above with `zoom ='25%'` gives the following [ouput](https://github.com/WEgeophysics/pyCSAMT/blob/develop/quick_examples/zoom25.PNG). 
-The following command line does the same task ``` $ pseudostratigraphic --station=S10 --zoom=25% ```
+The following command line does the same task
+``` 
+$ pseudostratigraphic --station=S10 --zoom=25% 
+```
 
 ## [_**Export stratigraphy model files**_](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geoCore.geodrill.Geodrill)
 
@@ -411,7 +419,7 @@ geo_obj.to_oasis_montaj(profile_fn ='data/avg/K1.stn',  # useful to add station 
 
 # **_[Build Borehole or well data and/or geochemistry sample](https://pycsamt.readthedocs.io/en/latest/geocore.html#pycsamt.geodrill.geocore.Geosurface)_**
  
-To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manual stratigraphy log step by step by inputting the value of top and bottom values of each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and provided a log parser in **_*.csv_** format. An example of parser **_*.csv file_** (_nbleDH.csv_ for illustration) is located in ` data/drill_example_files`  directory. In addition, the jocker `*` is used to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_, and _azimuth_. The following lines of codes give the expected results: 
+To build borehole data from geological information and/or geochemistry sample from the survey area. It’s possible to build a manual stratigraphy log step by step by inputting the value of the top and bottom values of each stratum. The software could build automatically _borehole_ or _well_ data by setting the `build_manually_welldata` parameter to _False_ and providing a log parser in **_*.csv_** format. An example of parser **_*.csv file_** (_nbleDH.csv_ for illustration) is located in ` data/drill_example_files`  directory. In addition, the jocker `*` is used to build all data i.e. _drill collar_, _drill geology_, _drill geochemistry sample_, _drill elevation,_, and _azimuth_. The following lines of codes give the expected results: 
 
 ```
 from pycsamt.geodrill.geocore import Drill
@@ -422,7 +430,7 @@ Drill (well_filename= 'data/drill_example-files/nbleH.csv',
 
 # **_[Update and upgrade the geodatabase](#https://pycsamt.readthedocs.io/en/latest/geodb.html#package-geodatabase)_**
 
-Adding more geological information is an important way to accurate the “pseudo-stratigraphy log construction as well as the model generation. _**Update**_ and **_upgrade_** the geodatabase is sensitive. For this reason, the main script ` update-and-upgrade-geodatabase.py`  is not part of `scripts/` directory and is located  in ` /pycsamt/geodrill/geoDB/ ` folder. This is an example to update and upgrade _**'massive sulphide'**_ as a new geological formation into the database. We presume that _**massive sulfide**_ does not exist in the software database. Follow the steps below to succeed in updating or upgrading the database.
+Adding more geological information is an important way to accurate the “pseudo-stratigraphy log construction as well as the model generation. _**Update**_ and **_upgrade_** the geodatabase is sensitive. For this reason, the main script ` update-and-upgrade-geodatabase.py`  is not part of `scripts/` directory and is located  in ` /pycsamt/geodrill/ ` folder. This is an example to update and upgrade _**'massive sulphide'**_ as a new geological formation into the database. We presume that _**massive sulfide**_ does not exist in the software database. Follow the steps below to succeed in updating or upgrading the database.
 
 *  We firstly set _massive sulphide_ informations into an ‘updrade_geo_dict’ dictionary:
 ```
@@ -447,7 +455,7 @@ geodatabase_obj= GeoDataBase._add_geo_structure( **upgrade_geo_dict )
 The warning below is shown when the new input structure already exists in the geodatabase, therefore the best practice is to check whether the structure and its properties are already set in the database before any updating or upgrading.  
 ![massive report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/warning%20if%20massive%20sufide%20exist.PNG)
 
-The method to ascertain the existence of new structure is `_reminder_geo_recorder_`  from `.sql_recorder.GeoDataBase` module. For instance `.reminder_gfeo_recorder('massive sulphide) ` yields the following information: 
+The method to ascertain the existence of new structure is `_reminder_geo_recorder_`  from `.geodatabase.GeoDataBase` module. For instance `.reminder_gfeo_recorder('massive sulphide) ` yields the following information: 
 ```
 GeoDataBase()._reminder_geo_recorder('massive sulphide')
 ```
