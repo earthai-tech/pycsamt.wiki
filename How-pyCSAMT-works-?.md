@@ -54,16 +54,17 @@ We assume CSAMT raw data were collected from Zonge International Engineering wit
 ##  [_**Quick analysis of E-H magnitudes with errors propagation**_](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.plot_curves) 
 
 Before converting raw data in ****.avg*** format, let do a **quick analysis of E-H-magnitudes with errors propagation** to see see how raw data, as well as error propagations, are arranged. For this example, we intend to visualize information of line K1 at sites number 1, number 10, and number 20 which mean station id S00, S09, and S19 respectively. Running the following script gives an expected result: 
-
-![k1.qac](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_qac.PNG)
-
-
-[***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/line01-qa.png)
+````
+from pycsamt.viewer.plot import Plot1d 
+plot1d().plot_curves(fn = 'data/avg/K1.avg' , selected_stations=[1, 10, 20])
+```
+   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/line01-qa.png)
 
 * If the raw file (**_*.avg_**) file is **F2** (type2) which means the file is partially preprocessed on the field with Zonge ASTATIC software, rebuilding the plainly **_*.avg_** file (K1.AVG-type 1) including different error propagations before converting to SEG _*edi_ format, is useful. This is possible through the process below:
-
-![k1a2to1](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_a2to1.PNG)
-
+```
+from pycsamt.ff.core.avg import Avg 
+Avg().avg_write_2_to_1(data_fn= 'data/avg/K2.avg', savepath =savepath)
+```
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/data/avg/K2_2_to_1.avg)
 
 [Note](#Note) : Mostly **_*.avg_** file comes with the station profile file in **_*.stn_** format  which contains the station location easting/northing coordinates values or latitude/longitude values in degree decimals. For the remainder, available CSAMT filters are  [_flma_](#https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_FLMA)= _fixed length-dipole moving average_ , **[_tma_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_TMA)=_trimming moving-average_ , [_ama_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.zcalculator.compute_AMA)=_adaptative moving average_. [ss](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi) =_static shift removal_ and [_dist_](https://pycsamt.readthedocs.io/en/latest/processing.html#pycsamt.ff.processing.corr.shifting.write_corrected_edi)= _distorsion removal_ are also useful filters when MT data are provided.
@@ -72,8 +73,10 @@ Before converting raw data in ****.avg*** format, let do a **quick analysis of E
 
  To convert raw _*.avg_ file to SEG _*.edi_ file, it’s possible to apply filters by adding the name of the available filter (e.g. _‘tma’_ , _‘ama_’ or _‘flma’_ filter) through the argument `apply filter`. In addition, the program could detect which kind of data is provided either **MT** or **EMAP** data. The example below is to write plainly _K1.AVG_ file with its station profile _ K1.stn_ to **EMAP** _*.edi_ format without apply any filter. 
  
-![avg2edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/ki2edi.PNG)
-
+```
+from pycsamt.ff.core import CSAMT
+avg_obj= CSAMT().avg2edi(data_fn= 'data/avg/K1.avg', profile_fn = 'data/avg/K1.stn', savepath =savepath)
+```
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputAVG2EDI_)
 
 **[Note](#note)**: For the following demonstration , **_*.edi_** files generated from _K1.avg_ of _some-where area line K1_ will be used as reference input file, However _K1.avg_ file with station location file(_K1.stn_) can straightforwardly be used by setting `profile_stn` param to the full path to station profile file (_*.stn_).
@@ -86,7 +89,10 @@ Visualize a penetration depth (1D or 2D) is one of the useful parts of imaging a
 
 From the penetration 1D plot, different frequencies can be visualized on the same graphical. If the input frequency is not in the survey frequency range, it will be interpolated. We randomly selected three frequencies ( 1024Hz, 4096 Hz, and 8000 Hz) for this exercise to visualize penetration 1D at approximating _**1km**_ depth.
 
-![k1.p1d](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p1d.PNG)
+```
+from pycsamt.viewer.plot import Plot1d 
+Plot1d().penetration1D(fn ='data/edi', selected_frequency=[1024, 4096, 8000]) 
+```
 ![k1.p1d_resp](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p1d_resp.PNG)
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/k1_p1d.png)
@@ -95,7 +101,10 @@ From the penetration 1D plot, different frequencies can be visualized on the sam
 
 It’s also easier to plot penetration 2D by specifying the value of imaging depth using `doi` parameter (depth of investigation). For instance, to expect to get more representative frequencies at **1km** depth for imaging, it is better to set the `doi` param to **2km** around 2 times the image depth. 
 
-![k2.pdepth](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_p2d.PNG)
+```
+from pycsamt.viewer.plot import Plot2d
+Plot2d().penetration2D(fn= 'data/edi', doi=2000)
+```
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/k1_p2d.PNG)
 
@@ -104,7 +113,10 @@ It’s also easier to plot penetration 2D by specifying the value of imaging dep
 Another important part of CSAMT data analysis is the pseudo-cross-section of resistivities which reveals information about the structure of the different depths (_Caldwell et al., 2004; Krieger and Peacock, 2014_). The visualization of pseudo-section plot is possible through the following line of code: 
 `delineate_phase` param in degree and `delineate_resistivity` in ohm-meters are optional parameters. 
 
-![pseudo](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1-psedo.PNG)
+```
+from pycsamt.viewer.plot import Plot2d
+plot2d_obj.pseudocrossResPhase(fn='data/edi', delineate_resistivity=1000, delineate_phase=45)
+```
  
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/K1_pseudo_raw.png)
 
@@ -115,8 +127,15 @@ The reference frequency one main parameter and is the frequency at clean data. H
 ##  [**_Plot static correction_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.viewer.plot.Plot1d.plot_static_correction)
 
 It is easy to plot static correction using the _**reference frequency**_ by setting the `number_of_points` param for `tma|flma` filters and the `number_of_skin_depth` param for `ama` filter.  To have control of expected results, it’s better to provide dipole length value by setting `dipole_length` param in _meter_. If not provided, dipole length will compute automatically. To also plot the three filters on the same graphical, use the joker `*`. For instance: 
- 
-![plot_static_corr](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_pstatcor.PNG)
+```
+from pycsamt.viewer.plot import Plot1d 
+Plot1d().plot_static_correction(data_fn ='data/edi' , 
+                                    frequency_id= None,
+                                    number_of_points=7, 
+                                    ADD_FILTER ='*', 
+                                    number_of_skin_depth = 7, 
+                                   )
+```
 
   [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/stacor_amatmaflma.png)
 
@@ -128,22 +147,22 @@ As you can see below the **_reference frequency_** is automatically computed.
 
 To apply filters to correct  _***.edi**_ files, and to have control of output files, use module `pycsamt.ff.processing.corr.shifting.write_corrected_edi` member of processing `.processing.corr` module  to have full of functionality. For example, let write corrected **_*.edi_** files by applying the `ama` filter at 7 skin depths with a reference frequency equal to 8192. Hz. 
 
-![corrected_edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/k1_corrected_edi.PNG)
+``` 
+from pycsamt.ff.processing import Processing
+Processing().correct_edi(data_fn = 'data/edi', 
+                             reference_frequency=8192,
+                             number_of_skin_depth=7, 
+                             dipole_length =50, 
+                             FILTER='ama', 
+                             savepath =savepath )
+```
 
  [***--> ref-out***](https://github.com/WEgeophysics/pyCSAMT/tree/master/data/_outputEDIFiltered_TMA)
 
-It's possible to use a console script command via: 
+It's possible to use a console script command via 
+```$ correctedi data/edi -ft ama -f 8192 -dl 50 --nskin 7 -dl --savepath=savepath``` 
 
-![c2_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console%20script%203.PNG)
- or 
-![corredi_command](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/console%20script%202.PNG) 
-
-then enter the input parameters as response of console queries: 
-
-![input argument](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console.PNG)
-
-
-![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
+![ouputreport_corrected edi](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/write%20coorcted%20edi%20with%20console_resp.PNG)
 
 It's also possible to correct **_*.edi _** data by applying differents filters and to compare differents expected results by using `pycsamt.viewer.plot.Plot2d.pseudocrossResPhase` member of `.plot.Plot2d` module. The following results are yielded : 
 
