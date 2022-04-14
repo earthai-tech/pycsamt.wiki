@@ -466,6 +466,7 @@ geodatabase_obj= GeoDataBase._add_geo_structure( **upgrade_geo_dict )
 ```
 
 The warning below is shown when the new input structure already exists in the geodatabase, therefore the best practice is to check whether the structure and its properties are already set in the database before any updating or upgrading.  
+
 ![massive report](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/warning%20if%20massive%20sufide%20exist.PNG)
 
 The method to ascertain the existence of new structure is `_reminder_geo_recorder_`  from `.geodatabase.GeoDataBase` module. For instance `.reminder_gfeo_recorder('massive sulphide) ` yields the following information: 
