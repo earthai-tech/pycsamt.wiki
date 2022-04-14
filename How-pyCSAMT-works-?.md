@@ -472,7 +472,7 @@ The method to ascertain the existence of new structure is `_reminder_geo_recorde
 ```
 GeoDataBase()._reminder_geo_recorder('massive sulphide')
 ```
-![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/request%20successufully%20executed.PNG)
+![remaider](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/request%20successfully%20executed.PNG)
 
 *  Because the structure exists then let's try to change for the same structure the old  **electrical property**  by new resistivity range **[1e0, 1e-2]**. 
 through the following script and  to see what's happened : 
