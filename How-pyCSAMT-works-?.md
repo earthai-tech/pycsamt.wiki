@@ -234,7 +234,7 @@ $ occambuildinputs data/edi -nl 31 -niter 100 -rho0 1. -ertm 10. -eptm 20. -mode
 ``` 
 However, for the CSAMT survey, the parameters aforementioned are default so just merely run ``` $ occambuildinputs data/edi ``` to build the default files. To have full control of the model input files, it is recommended to provide specific parameters. 
 
-![occaminpu_output](https://github.com/WEgeophysics/pyCSAMT/blob/master/quick_examples/wiki-images_quick_works/codes/following%20output%20ocam%20inputfiles.PNG)
+![occaminpu_output](https://github.com/WEgeophysics/pyCSAMT/blob/master/examples/wiki-images_quick_works/codes/following%20output%20ocam%20inputfiles.PNG)
 
 ##  [**_Plot fitting curves_**](https://pycsamt.readthedocs.io/en/latest/viewer.html#pycsamt.modeling.occam2d.Plot2d.plotResponse )
 
